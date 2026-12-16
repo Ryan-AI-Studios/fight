@@ -1,0 +1,26 @@
+---
+name: fight-handoff
+description: Prepares, verifies and reviews portable tasks for The Greatest Showdown. Use when dividing work between Codex Cloud and the owner's laptop, returning a cloud change or evaluating a proposed dependency.
+---
+
+# Cloud and laptop handoff
+
+Run from the repository root. Read AGENTS.md and docs/development.md. For dependency changes, also read docs/dependencies.md.
+
+## Before assigning work
+
+- Check the current branch, revision and working tree. If there is no baseline commit or remote, describe the work as local preparation. A cloud task needs access to the relevant files.
+- State one player-visible outcome, files in scope, inputs, expected result and an acceptance check. Include the base revision when available.
+- Send portable logic, test data, docs and automation to a cloud checkout. Keep workstation-only skills, credentials, paid generation, controllers, signing and restricted SDKs local. Never require the laptop's absolute paths in shared code.
+- Split overlapping scene or binary changes into ordered steps with a single integrator. Independent tests can run alongside design work using a shared fixture.
+- Prefer maintained free and open-source dependencies with commercial redistribution rights. Record exact license, version, platform coverage, a compatibility test and any paid or restricted exception.
+
+## Verify the checkout
+
+Use Node 26. Run `node tools/verify.mjs --setup` on a fresh Linux or Windows x64 checkout with the official archives accessible, then `node tools/verify.mjs` for repeat runs. For design-only tasks `node tools/check-design.mjs` does not need the editor. See docs/development.md for Codex Cloud, Antigravity, Claude Code and local OpenCode. Use the same tests across workers. GitHub Actions checks Linux separately.
+
+For a springboard change, compare the contacts immediately before, on and after the slam. Confirm that a tied contact preserves the current arrow and awards no reversal. A successful reversal that launches Gus out credits Ruckus.
+
+## Return the task
+
+Report the revision, files changed, checks and their outcomes. Call out anything unverified and give one short exercise in plain language for the owner to play on the laptop. Keep branch publication, account connections and paid actions within the owner's authorization.

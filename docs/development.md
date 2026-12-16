@@ -1,0 +1,61 @@
+# Working across coding tools
+
+**Goal.** The owner directs the game and plays each change. Codex handles the implementation, automated checks and explanation of what to try. Use cloud work for tasks that can finish from a clean checkout. Use the laptop for things that depend on its screen, controllers, private tools, credentials or build environment.
+
+Use the repository's [fight-handoff skill](../.agents/skills/fight-handoff/SKILL.md) to prepare or review a task on either machine.
+
+## Shared setup
+
+The private repository is [Ryan-AI-Studios/fight](https://github.com/Ryan-AI-Studios/fight). The laptop checkout is C:/dev/fight. Every worker should start from a named revision. Use one branch per change. The project contains design documents, art, arena data and headless Godot tests. The editor lives outside version control. The test project has no playable main scene yet.
+
+Use Node 26 LTS on Windows or Linux x64 with curl and either tar.exe (Windows) or unzip (Linux). From the repository root, run `node tools/verify.mjs --setup`. It checks the design, verifies the official Godot 4.8 archive against the pinned hash, installs the editor under .local and runs the headless tests. Run `node tools/verify.mjs` to repeat without downloading. A clean worker needs setup again if the ignored folder is missing.
+
+## Codex Cloud first
+
+1. In [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments), choose **Work in → Cloud → Select environment → Create environment**. Select Ryan-AI-Studios/fight. Name the environment **Fight**. Keep publishing the environment separate from sharing access with others.
+2. Ask setup to use Linux x64, Node 26, curl and unzip. Use `node tools/verify.mjs --setup` as the installation command from the checkout root. Allow the official GitHub release download and redirect hosts during setup. No npm install, custom tokens, personal skills or local paths are needed.
+3. Confirm the setup report shows the pinned Godot version, design checks and zero springboard failures. Review the environment settings and publish. Start a fresh task to confirm the editor is present. Use the rehearsal below. The GitHub workflow verifies the Linux commands independently of Codex Cloud.
+4. Use a pull request for shared changes. A task cannot see unsaved desktop edits. Keep one owner per shared scene, project setting or binary asset. Review and test the integrated result before merging.
+## Other workers
+
+- **OpenCode on the laptop.** In PowerShell run `Set-Location C:/dev/fight`, then `opencode`. Use `/fight-check` for a local verification report. The project uses [OpenCode's AGENTS.md support](https://opencode.ai/docs/instructions/) and a [custom command](https://opencode.ai/docs/commands/). Keep existing local model and permission choices. The project does not override providers or credentials.
+- **Google Antigravity.** If the account offers [Remote Agents](https://antigravity.google/docs/remote-agents/) and [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), use the private repository with a scoped connection and select Neon in the model picker. The [rules loader](https://antigravity.google/docs/rules/) accepts AGENTS.md. Use the shared setup in an x64 Linux checkout. If the environment cannot fetch the editor, start with the design checker.
+- **Claude Code.** Use [Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) and select [Fable](https://www.anthropic.com/claude/fable) if available. Prefer repository-specific access through its GitHub app. [CLAUDE.md](../CLAUDE.md) imports the [common instructions](../AGENTS.md). Set up the same Linux checks. Avoid transferring a personal GitHub CLI credential.
+- **Privacy.** A private repository does not grant secondary services access automatically. Connect a service only when the owner chooses it. No private SDKs, Meshy tokens, signing keys or personal profile exports belong in a worker snapshot.
+
+## Who does what
+
+| Work | Cloud task | Laptop acceptance |
+| --- | --- | --- |
+| Combat and bots | Inputs, state transitions, launch rules, bot decisions, match scoring, deterministic test cases | Compare move feel, buffering, readability and frame pacing on the target PC. |
+| The Stunt Rig | Validate layout data, implement prop rules, timers, rewind and scoring fixtures | Test two humans reversing the board, camera limits, audio cues and eight-controller tracking. |
+| Fighters and art | Data, move timing, animation events, scene wiring, import tests against approved GLBs | Meshy jobs, Blender cleanup, rigs, animation poses, exports, GPU and audio review. |
+| Menus and saves | Navigation logic, remapping, serialization, migrations, offline and fake platform providers | Physical pads and keyboards, hot-plugging, overscan, readability at couch distance and a fresh Windows profile. |
+| Networking | Replay hashes, simulated loss, late input, reconnect and host-migration scenarios | Real households, Steam sessions, controller combinations, latency, frame spikes and offline startup. |
+| Shipping | Release checklist, notice inventory, changelog draft, build scripts without secrets | Restricted SDKs, authorized hardware, signing, storefront accounts, certification and publishing. |
+
+## Tasks ready to assign
+
+**First cloud rehearsal.** “Read AGENTS.md and docs/development.md. Run node tools/verify.mjs. Report the revision, editor version and results. Explain why shove starts on frames 22 and 23 give different outcomes. Change no tracked files.”
+
+**Next code task.** “Extend game/simulation/springboard.gd to handle rider slots and resetting the board. Use data/arenas/stunt-rig.json. Add tests for empty and multi-rider ends, protected floor, no double hits and one score after replay. Preserve the existing reversal examples. Leave the scene and camera untouched.”
+
+**Next independent work.** One branch can own the layout loader and validation. Another can own input playback with a fake controller source. A third can draft practice prompts and accessible warning text against the approved timing examples. Agree on a single data format first. One integrator owns the shared scene and project settings. Avoid two branches editing the same binary, scene or project settings. Rebase or update against integrated work and rerun checks before merging.
+
+## Verification and return
+
+Current, from the checkout root on either machine
+
+```sh
+node tools/verify.mjs
+```
+
+To check only the design on a worker without the editor, run the command below. It verifies document references and the baseline data. [Godot headless operation](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) is covered by the full verification command above.
+
+```sh
+node tools/check-design.mjs
+```
+
+Use a small test runner that exits nonzero on failure and prints the first divergent tick, seed and player slot. Feed the same recorded inputs to Windows and the cloud editor. Compare serialized gameplay state and event counts. Keep camera, audio and decorative animation out of the comparison. A headless run cannot establish visual quality, input delay or real controller support.
+
+**Handoff to the owner.** Include the base commit, changes, tests run, known gaps and one short controller exercise. For example, “Start The Stunt Rig with Ruckus on the right. Press side + B at the board while Gus raises his fists. An early shove sends Gus left. A simultaneous shove leaves the arrow alone.” Give the laptop agent the job of fetching the reviewed branch and running the local checks. The owner can focus on how the match feels.

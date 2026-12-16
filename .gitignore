@@ -1,0 +1,21 @@
+# Local tools, secrets and restricted content
+.env
+.env.*
+!.env.example
+.local/
+private/
+sdk-private/
+*.pfx
+*.p12
+*.key
+steam_appid.txt
+
+# Generated engine data and local exports
+.godot/
+build/
+dist/
+exports/
+export_credentials.cfg
+*.blend[0-9]*
+Thumbs.db
+.DS_Store

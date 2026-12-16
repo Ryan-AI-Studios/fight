@@ -1,0 +1,114 @@
+{
+  "id": "stunt_rig",
+  "status": "design",
+  "art": "a-backstage",
+  "first_tour_boss": "mechanical_bull",
+  "party_options": {
+    "moving_pads": true,
+    "breakaway_ledges": true,
+    "swinging_bag": true
+  },
+  "ticks_per_second": 60,
+  "units_per_ruckus": 100,
+  "deck": {
+    "left": -900,
+    "right": 900,
+    "y": 0,
+    "wall_depth": 110
+  },
+  "blast": {
+    "left": -1575,
+    "right": 1575,
+    "top": 1000,
+    "bottom": -625
+  },
+  "spawn_x": [
+    -265,
+    265,
+    -430,
+    430,
+    -595,
+    595,
+    -760,
+    760
+  ],
+  "platforms": [
+    {
+      "x": -520,
+      "y": 155,
+      "width": 350
+    },
+    {
+      "x": 520,
+      "y": 155,
+      "width": 350
+    }
+  ],
+  "layouts": {
+    "party": {
+      "platforms": true,
+      "springboard": true,
+      "scripted": true,
+      "destruction": true
+    },
+    "competitive": {
+      "platforms": true,
+      "springboard": false,
+      "scripted": false,
+      "destruction": false
+    },
+    "flat": {
+      "platforms": false,
+      "springboard": false,
+      "scripted": false,
+      "destruction": false
+    }
+  },
+  "springboard": {
+    "tilt_on_landing": true,
+    "half_width": 180,
+    "center_half_width": 25,
+    "reset_ticks": 45,
+    "initial_side": "right",
+    "same_tick_winner": "slam"
+  },
+  "lift": {
+    "height": 95,
+    "cycle_ticks": 480
+  },
+  "hazard": {
+    "start_ticks": 1200,
+    "period_ticks": 1440,
+    "warning_ticks": 90,
+    "travel_ticks": 60,
+    "damage": 8
+  },
+  "breakaway": {
+    "start_abs_x": 790,
+    "warning_ticks": 60,
+    "absent_ticks": 360,
+    "restore_warning_ticks": 60
+  },
+  "reversal_examples": [
+    {
+      "shove_start": 12,
+      "expected_contact": 19,
+      "winner": "shove"
+    },
+    {
+      "shove_start": 22,
+      "expected_contact": 29,
+      "winner": "shove"
+    },
+    {
+      "shove_start": 23,
+      "expected_contact": 30,
+      "winner": "slam"
+    },
+    {
+      "shove_start": 24,
+      "expected_contact": 31,
+      "winner": "slam"
+    }
+  ]
+}
