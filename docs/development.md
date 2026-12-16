@@ -6,7 +6,7 @@ Use the repository's [fight-handoff skill](../.agents/skills/fight-handoff/SKILL
 
 ## Shared setup
 
-The private repository is [Ryan-AI-Studios/fight](https://github.com/Ryan-AI-Studios/fight). The laptop checkout is C:/dev/fight. Every worker should start from a named revision. Use one branch per change. The project contains design documents, art, arena data and headless Godot tests. The editor lives outside version control. The test project has no playable main scene yet.
+The public repository is [Ryan-AI-Studios/fight](https://github.com/Ryan-AI-Studios/fight). The laptop checkout is C:/dev/fight. Every worker should start from a named revision. Use one branch per change. The project contains design documents, art, arena data and headless Godot tests. The editor lives outside version control. The test project has no playable main scene yet.
 
 Use Node 26 LTS on Windows or Linux x64 with curl and either tar.exe (Windows) or unzip (Linux). From the repository root, run `node tools/verify.mjs --setup`. It checks the design, verifies the official Godot 4.8 archive against the pinned hash, installs the editor under .local and runs the headless tests. Run `node tools/verify.mjs` to repeat without downloading. A clean worker needs setup again if the ignored folder is missing.
 
@@ -19,9 +19,9 @@ Use Node 26 LTS on Windows or Linux x64 with curl and either tar.exe (Windows) o
 ## Other workers
 
 - **OpenCode on the laptop.** In PowerShell run `Set-Location C:/dev/fight`, then `opencode`. Use `/fight-check` for a local verification report. The project uses [OpenCode's AGENTS.md support](https://opencode.ai/docs/instructions/) and a [custom command](https://opencode.ai/docs/commands/). Keep existing local model and permission choices. The project does not override providers or credentials.
-- **Google Antigravity.** If the account offers [Remote Agents](https://antigravity.google/docs/remote-agents/) and [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), use the private repository with a scoped connection and select Neon in the model picker. The [rules loader](https://antigravity.google/docs/rules/) accepts AGENTS.md. Use the shared setup in an x64 Linux checkout. If the environment cannot fetch the editor, start with the design checker.
+- **Google Antigravity.** If the account offers [Remote Agents](https://antigravity.google/docs/remote-agents/) and [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), use the project repository with a scoped connection and select Neon in the model picker. The [rules loader](https://antigravity.google/docs/rules/) accepts AGENTS.md. Use the shared setup in an x64 Linux checkout. If the environment cannot fetch the editor, start with the design checker.
 - **Claude Code.** Use [Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) and select [Fable](https://www.anthropic.com/claude/fable) if available. Prefer repository-specific access through its GitHub app. [CLAUDE.md](../CLAUDE.md) imports the [common instructions](../AGENTS.md). Set up the same Linux checks. Avoid transferring a personal GitHub CLI credential.
-- **Privacy.** A private repository does not grant secondary services access automatically. Connect a service only when the owner chooses it. No private SDKs, Meshy tokens, signing keys or personal profile exports belong in a worker snapshot.
+- **Privacy.** The repository, commit history and Actions logs are public. Public visibility does not give a service write access. Connect a service only when the owner chooses it. Keep private SDKs, account exports, paid service credentials, personal data and signing keys outside Git and public build output. The [rights notice](../LICENSE) applies to project materials.
 
 ## Who does what
 

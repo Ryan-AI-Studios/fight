@@ -478,6 +478,10 @@ Keep couch matches and the Arcade Tour playable offline. Separate a person's sav
 
 The [development workflow](development.md) separates portable cloud tasks from laptop playtests. Consult the [dependency register](dependencies.md) before adding a library, SDK or asset tool. Use Godot 4.8 standard and GDScript, starting without third-party game add-ons.
 
+Build the first playable alongside full-game planning. Follow the [simulation and presentation decision](adr/0005-separate-simulation-from-presentation.md). Advance combat at 60 ticks per second and let graphics render faster. Store fighter attributes and moves in editable data files. Include deterministic replay and rollback tests from the outset.
+
+**Developer menu acceptance test.** In local practice, select a CPU response, pause with Gus winding up, show both fighters' hitboxes and hurtboxes, and advance one tick at a time. Reset immediately. Change damage, knockback, speed, jump height or stage hazards and repeat. Restore the baseline and replay the original inputs. Verify that the original outcome returns.
+
 | Milestone | Evidence to move forward |
 | --- | --- |
 | First playable | [Ruckus and Granite Gus](#first-playable-matchup) use the stunt rig's springboard in distinct ways. Players can recover, predict a launch, and play again without instructions from the developer. |

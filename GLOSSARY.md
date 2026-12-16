@@ -4,6 +4,15 @@ A platform fighter where players control original fighters and launch opponents 
 
 ## Language
 
+**Simulation Tick**:
+One gameplay step, lasting 1/60 of a second. The graphics system can draw several frames during a single step.
+
+**Deterministic Replay**:
+Repeating the same initial state, rules, data revision, seed and inputs to reproduce the same gameplay results on each **Simulation Tick**.
+
+**Rollback**:
+Restoring an earlier match state and replaying corrected inputs when a late input differs from the prediction.
+
 **Fighter**:
 A playable member of the traveling stunt show with a recognizable silhouette, a job or act, and a distinct way of fighting.
 
