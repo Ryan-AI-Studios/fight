@@ -45,7 +45,36 @@ If the base differs, work on a matching subset or use a self-contained problem w
 | Networking | Replay hashes, simulated loss, late input, reconnect and host-migration scenarios | Real households, Steam sessions, controller combinations, latency, frame spikes and offline startup. |
 | Shipping | Release checklist, notice inventory, changelog draft, build scripts without secrets | Restricted SDKs, authorized hardware, signing, storefront accounts, certification and publishing. |
 
-## Tasks ready to assign
+## Where to start in the code
+
+Read the [current handoff](../.agents/skills/onboarding/references/current-state.md) for the immediate task. Use function names to locate the implementation and its checks in the [test runner](../game/tests/run.gd). Read the function and its callers before editing.
+
+| Player question | Implementation | First check |
+| --- | --- | --- |
+| Did the shove beat the slam? | [springboard.gd](../game/simulation/springboard.gd) · `resolve` takes contacts on the current tick. The [matchup guide](fighters/README.md#springboard-reversal) gives input start frames. | `replay_board` takes the contact tick. A frame 22 start contacts on 29. A frame 23 start ties the slam on 30. Check `test_rollback`. |
+| Can a fighter on the deck hit a hanging rival? | [defense.gd](../game/simulation/defense.gd) · `can_hit_hanging` | `test_defense` |
+| Who wins a timed ranked game? | [match_rules.gd](../game/simulation/match_rules.gd) · `ranked_timeout` | `test_match_rules` |
+| Which inputs change in a takeover? | [replay.gd](../game/profile/replay.gd) · `takeover_inputs` | `test_takeover` covers input replacement. A playable replay viewer still needs integration. |
+
+Keep this map short. Update affected entries when code moves. Update the relevant fighter or arena guide, player-facing control description and glossary alongside a changed rule. Preserve the distinction between a proposed playtest value, simulated behavior and something players can try in a build.
+
+## Review and evidence
+
+For substantial work, write a concrete expected result and a way to check it in the task. Use existing research and decisions before commissioning more. When a design depends on an outside claim, record the source and distinguish observation from inference. Keep experimental tuning clearly labeled.
+
+At handoff, record the tested revision, relevant commands and results, what failed or remains untested, and the next useful check. Reuse evidence only when the revision, inputs and scope match. Keep any human approval or actual hardware observations separate.
+
+For judgments such as whether eight players can see a warning, ask an independent reviewer when available. Give them the criteria and actual captures, including the viewport size and game state. Ask which criteria passed, failed, lacked evidence or remained unclear. Record what the reviewer saw. A screenshot cannot establish input latency. Verify that with the intended hardware.
+
+## Release obligations
+
+Keep this list visible in handoffs. Review it before export or publication. Update the [dependency register](dependencies.md) when obligations change and record evidence against the release candidate.
+
+- Include the matching engine license and third-party notices from the [dependency inventory](dependencies.md#first-milestone). Check the packaged build.
+- Verify commercial use, credits and provenance for every shipped asset. Retain evidence for AI-assisted work and check the [store disclosure and platform requirements](dependencies.md#exceptions-and-rights). Keep restricted material and credentials out of public files.
+- Check the [project rights notice](../LICENSE) and third-party terms separately. Resolve outstanding permissions with the owner before shipping affected material.
+
+## Assignment examples
 
 **Independent combat review.** No checkout required. In an eight-slot match, player 3 starts a concert. The first three pulses hit everyone. In one prediction the finale hits all opponents. Correct that prediction four through seven ticks later when slot 7 escapes. Give the two target masks, the achievement result in each case and the difference if slot 7 is an ally who takes friendly fire. Check that only a confirmed finale can play the award line.
 
@@ -53,9 +82,7 @@ If the base differs, work on a matching subset or use a self-contained problem w
 
 **First cloud rehearsal.** “Read AGENTS.md and docs/development.md. Run node tools/verify.mjs. Report the revision, editor version and results. Explain why shove starts on frames 22 and 23 give different outcomes. Change no tracked files.”
 
-**Next code task.** “Extend game/simulation/springboard.gd to handle rider slots and resetting the board. Use data/arenas/stunt-rig.json. Add tests for empty and multi-rider ends, protected floor, no double hits and one score after replay. Preserve the existing reversal examples. Leave the scene and camera untouched.”
-
-**Next independent work.** One branch can own the layout loader and validation. Another can own input playback with a fake controller source. A third can draft practice prompts and accessible warning text against the approved timing examples. Agree on a single data format first. One integrator owns the shared scene and project settings. Avoid two branches editing the same binary, scene or project settings. Rebase or update against integrated work and rerun checks before merging.
+**Independent work.** One branch can own the layout loader and validation. Another can own input playback with a fake controller source. A third can draft practice prompts and accessible warning text against the approved timing examples. Agree on a single data format first. One integrator owns the shared scene and project settings. Avoid two branches editing the same binary, scene or project settings. Rebase or update against integrated work and rerun checks before merging.
 
 ## Verification and return
 

@@ -28,5 +28,15 @@ export function checkWork(read) {
     }
   }
   for (const ref of references) assert(owners.has(ref), 'Missing work item ' + ref);
+  const handoff = read(folder + 'references/current-state.md');
+  const next = [...handoff.matchAll(/^\*\*Next action\.\*\* (.*)$/gm)];
+  assert.equal(next.length, 1, 'Keep one next action in current-state.md');
+  const id = next[0][1].match(/^([A-Z]+-\d{3,})\b\s+\S+/)?.[1];
+  if (counts.Active + counts.Planned) {
+    assert(['Active', 'Planned'].includes(owners.get(id)), 'Next action must start with an Active or Planned ID');
+  } else {
+    assert(next[0][1].startsWith('None.'), 'Explain why no task is ready');
+  }
+  assert(handoff.includes('(../../../../docs/development.md#release-obligations)'), 'Keep the release obligations link');
   return counts;
 }

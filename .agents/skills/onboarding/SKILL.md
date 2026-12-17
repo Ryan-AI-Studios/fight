@@ -7,14 +7,16 @@ description: Orients agents starting or resuming The Greatest Showdown game, upd
 
 ## Resume from the checkout
 
-1. Read `AGENTS.md`, then run `git status --short --branch` and `git rev-parse HEAD` at the root. Preserve work in progress. A clean remote checkout can differ substantially from this laptop.
-2. Read `docs/design-brief.md`, `GLOSSARY.md` and the relevant decisions in `docs/adr/`. Use `docs/game-plan.md` for controls, match rules, roster and production milestones. Follow its links to the detailed designs. Look at `game/project.godot` before promising a playable scene.
+1. Read `AGENTS.md` and [current state](references/current-state.md). Run `git status --short --branch`, `git rev-parse HEAD` and `git log --oneline -5`. Preserve edits. If the handoff and checkout disagree, inspect the intervening changes and work lists before relying on old results.
+2. Read [tooling](../tooling/SKILL.md), then run `node tools/check-design.mjs` before substantial edits to establish a baseline. Report any existing failure separately and investigate it before relying on affected checks. Read `docs/design-brief.md` and `GLOSSARY.md`. List `docs/adr/` and read the decisions governing the change. Start from the [code map](../../../docs/development.md#where-to-start-in-the-code) and the relevant section of `docs/game-plan.md`. Verify actual files before claiming a feature is playable.
 3. Continue the current task without asking the owner to endorse routine recommendations. Use the brief to choose reversible defaults. Label new numbers and uncertain mechanics as playtest proposals. Keep explicit owner decisions distinct. Escalate genuine conflicts, consequential choices the owner must make and missing authorization.
 4. Explain changes through what a player sees, hears or can do. When the owner asks for a design interview, use the linked interview workflow in `AGENTS.md`.
 
 ## Track the work
 
 Read [Active](references/Active.md), [Planned](references/Planned.md) and [Deferred](references/Deferred.md) in full before planning. Search [Archived](references/Archived.md) for prior results and reasons before reopening a task. Use the lists for coordination and link to the detailed design for scope.
+
+Current state is a snapshot of the last handoff. An Active row may belong to another worker who is still editing. Respect the named owner and follow your specific assignment. When resuming the project without an assignment, use the next action only after checking that its ID is still open and its files are free. A review request does not transfer ownership.
 
 1. Check every deferred trigger against the upcoming work. Fold related work into the plan when it fits, preserving its ID and acceptance check. Leave the rest deferred with a concrete reason to revisit.
 2. Give each outcome a stable ID such as PLAY-004. Add one table row to Planned with a testable outcome. Move that row to Active when someone starts. Include the owner, scope and next check. Check for overlapping work before claiming files.
@@ -39,6 +41,10 @@ Read [tooling](../tooling/SKILL.md) before setup, choosing a worker or running p
 - Update the glossary when a term settles. Use a decision record for a durable choice with a consequential trade-off. Avoid duplicating balance tables here.
 
 ## Verify and maintain
+
+For substantial changes, define the player-visible outcome and what would prove it in the existing task before editing. Follow the [review and evidence guidance](../../../docs/development.md#review-and-evidence). Keep implementation, independent review and human playtesting separate.
+
+At the end of a session that changed project state, the integrator refreshes [current state](references/current-state.md). Replace stale text with the date, milestone, **one** next action starting with an Active or Planned ID, verified evidence with its tested revision, blockers and unverified work. If both queues are empty, write `**Next action.** None.` and explain what would reopen work. Keep the release obligations link. Use Git and Archived for history. Keep this short enough to scan and avoid copying the task tables.
 
 Run `node tools/verify.mjs --setup` for the first Windows or Linux x64 setup using Node 26. Repeat with `node tools/verify.mjs`. For a design-only checkout without Godot, use `node tools/check-design.mjs`. Report the checks actually run, their scope and any hardware gaps.
 
