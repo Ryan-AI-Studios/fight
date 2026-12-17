@@ -8,6 +8,22 @@ static func run(check: Callable) -> void:
 	_riders(config, check)
 	_play(config, check)
 	_rollback(config, check)
+	_input_edges(config, check)
+
+static func _input_edges(config: Dictionary, check: Callable) -> void:
+	var centered := config.duplicate(true)
+	centered.arena.spawn_x = [0, 265]
+	var game := Session.new(centered, 2)
+	check.call(game.state.fighters[0].facing == 1, "center spawn faces right")
+	check.call(Session.new(centered, 3).state.is_empty(), "spawn count bounds apply in release")
+	check.call(not Session.new(config, 1).step([0]), "reject an invalid slot count")
+	for invalid in [[0], [0, 0, 0], [0, 64], [-1, 0], [0, false]]:
+		check.call(not game.step(invalid) and game.state.tick == 0, "invalid row leaves history intact")
+	game.step([Move.JUMP, 0])
+	game.step([Move.JUMP | Move.RECOVER, 0])
+	var fighter: Dictionary = game.state.fighters[0]
+	check.call(fighter.action == "recover" and fighter.jumps == 1, "recovery preserves simultaneous air jump")
+	check.call(not game.correct(2, 0, 64), "reject unknown correction bits")
 
 static func _setup(config: Dictionary, slots := 2):
 	var game := Session.new(config, slots)

@@ -11,7 +11,7 @@ static func spawn(slot: int, rules: Dictionary, stocks: int) -> Dictionary:
 	var kit: int = slot % rules.fighters.size()
 	return {
 		"slot": slot, "kit": kit, "stocks": stocks, "damage": 0, "last_hit": -1,
-		"x": x, "y": 0, "vx": 0, "vy": 0, "facing": -signi(x), "grounded": true,
+		"x": x, "y": 0, "vx": 0, "vy": 0, "facing": -1 if x > 0 else 1, "grounded": true,
 		"jumps": int(rules.fighters[kit].air_jumps), "recovered": false,
 		"action": "idle", "frame": 0, "until": 0, "targets": 0, "guard": 0
 	}
@@ -26,17 +26,18 @@ static func _start(f: Dictionary, action: String, move: Array) -> void:
 static func _control(f: Dictionary, kit: Dictionary, mask: int, axis: int) -> void:
 	if axis:
 		f.facing = axis
-	if mask & JUMP and (f.grounded or f.jumps > 0):
-		if not f.grounded:
-			f.jumps -= 1
-		f.vy = int(kit.jump)
-		f.grounded = false
 	if mask & RECOVER and not f.recovered:
 		_start(f, "recover", kit.recover)
 		f.recovered = true
 		f.grounded = false
 		f.vy = 40
-	elif mask & SPECIAL and f.grounded:
+		return
+	if mask & JUMP and (f.grounded or f.jumps > 0):
+		if not f.grounded:
+			f.jumps -= 1
+		f.vy = int(kit.jump)
+		f.grounded = false
+	if mask & SPECIAL and f.grounded:
 		_start(f, "special", kit.special)
 	elif mask & JAB:
 		_start(f, "jab", kit.jab)

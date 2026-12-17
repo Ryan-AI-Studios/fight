@@ -21,6 +21,8 @@ Check exit status, expected model, quota errors and substantive replies separate
 
 ## PR review
 
+Check both remaining Gemini limits. A fresh five-hour window can coexist with zero weekly capacity. The wrapper checks the tab-separated `agy usage` rows before submitting the prompt and skips exhausted or unrecognized limits. A dry run only checks scope and size. If a CLI update changes the output, verify the new format with a redacted fixture before changing the parser. Keep the review advisory when either window is exhausted.
+
 After opening or materially updating a public same-repository PR, the laptop integrator runs `node tools/review-pr.mjs 1 --dry-run` with the actual number. Inspect SHA and paths. Omit `--dry-run` for Neon when included capacity remains. For a large or mixed PR specify paths after `--`, for example `node tools/review-pr.mjs 1 -- game/simulation/match_session.gd`. Report partial coverage. The command fetches published commits into a temporary bare repository. It rejects unsupported paths, likely credentials, binary patches and oversized prompts. It never posts, approves or merges. Check findings against the exact revision. Keep credentials off CI and untrusted PR runners.
 
 The installed agy warns that planning mode has no effect with slash commands disabled. Omit the mode flag. Use the restricted [settings in the wrapper](../../../../tools/review-pr.mjs), sandbox, explicit tool denials and disabled credit fallback. Do not bypass a permission or quota failure. See [Antigravity settings](https://antigravity.google/docs/settings/) and [permissions](https://antigravity.google/docs/permissions/?tab=cli).

@@ -73,6 +73,15 @@ export function reviewArgs(prompt) {
   return args;
 }
 
+export function checkQuota(usage) {
+  const rows = usage.split(/\r?\n/).map(line => line.split('\t'));
+  for (const window of ['Weekly', 'Five Hour']) {
+    const row = rows.find(([group, label]) => group === 'Gemini Models' && label === window + ' Limit Remaining');
+    if (!row || !/^(?:100|[1-9]?\d)%$/.test(row[2])) throw Error('Cannot confirm included Gemini usage. Check agy usage locally.');
+    if (row[2] === '0%') throw Error('No included ' + window.toLowerCase() + ' Gemini quota remains. Advisory review skipped.');
+  }
+}
+
 function safeEnvironment() {
   return Object.fromEntries(Object.entries(process.env).filter(([key]) =>
     /^(PATH|SYSTEMROOT|WINDIR|COMSPEC|PATHEXT|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|TEMP|TMP)$/i.test(key)));
@@ -128,7 +137,10 @@ State limitations from missing surrounding context. Do not claim tests were run.
     }
     // Authentication stays in agy's own profile; do not pass shell/service tokens or repo-local environment.
     const env = safeEnvironment();
-    console.log(execute('agy', args, empty, env));
+    checkQuota(execute('agy', ['usage'], empty, env));
+    const result = execute('agy', args, empty, env).trim();
+    if (!result) throw Error('No review returned. Check agy usage locally.');
+    console.log(result);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

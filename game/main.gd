@@ -47,6 +47,10 @@ func _physics_process(_delta: float) -> void:
 func _restart() -> void:
 	_paused = false
 	session = Session.new(_config, 2)
+	if session.state.is_empty():
+		push_error("Training requires two valid spawn slots.")
+		set_physics_process(false)
+		return
 	_present()
 
 func _present() -> void:

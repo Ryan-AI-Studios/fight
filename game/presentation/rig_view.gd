@@ -126,7 +126,9 @@ func _springboard() -> void:
 		ready_lamps.append(Shapes.box(board, Vector3(side * 1.68, 0, 0.86), Vector3(0.17, 0.12, 0.06), paint.lamp))
 	arrow = Node3D.new()
 	board.add_child(arrow)
-	arrow.position = Vector3(0, 0.46, 0.96)
+	# Keep the target indicator on the apron so it cannot cover fighters.
+	Shapes.box(self, Vector3(0, -0.3, 1.65), Vector3(1.48, 0.54, 0.08), paint.ink)
+	arrow.position = Vector3(0, -0.49, 1.72)
 	Shapes.box(arrow, Vector3(-0.1, 0, 0), Vector3(0.62, 0.13, 0.08), paint.lamp)
 	var tip := Shapes.cylinder(arrow, Vector3(0.38, 0, 0), 0.24, 0.42, paint.lamp, 0, 3)
 	tip.rotation.z = -PI / 2.0

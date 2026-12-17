@@ -13,7 +13,7 @@ Two local slots are ready immediately. Walk in, land hits to raise damage, and s
 | Recover | H | Semicolon | Y |
 | Pause / restart | Esc / R | Esc / R | Start / Back |
 
-Press F3 for the green hurtboxes, coral attacks and tick counter. Esc pauses. With F3 on, tap the period key once per tick. Press an attack on the same tick as a step. Hold period to check that it advances only once.
+Press F3 for the green hurtboxes, coral attacks and tick counter. Esc pauses. With F3 on, tap the period key once per tick. Press an attack on the same tick as a step. Hold period to check that it advances only once. If jump and an available recovery are pressed together, recovery wins and preserves your air jump.
 
 **Try the reversal.** Walk past each other until Gus is on the left half of the board and Ruckus is on the right facing left. Start Gus's slam. Aim Ruckus at the pivot and shove while Gus still has his hands up. The arrow flips and launches Gus left. For a precise check, start the shove on slam frame 22, then repeat on 23. The latter ties on frame 30 and launches Ruckus instead. [Timing guide](fighters/README.md#springboard-reversal)
 

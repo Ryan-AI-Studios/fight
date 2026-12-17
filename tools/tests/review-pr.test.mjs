@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { REPO, SETTINGS, parseArgs, validateMetadata, checkPaths, reviewArgs, checkDiff, main } from '../review-pr.mjs';
+import { REPO, SETTINGS, parseArgs, validateMetadata, checkPaths, reviewArgs, checkDiff, checkQuota, main } from '../review-pr.mjs';
+
+test('advisory review skips exhausted or unrecognized Gemini limits', () => {
+  const usage = 'Gemini Models\tWeekly Limit Remaining\t1%\tdate\r\nGemini Models\tFive Hour Limit Remaining\t100%\tdate';
+  checkQuota(usage);
+  assert.throws(() => checkQuota(usage.replace('1%', '0%')), /skipped/);
+  assert.throws(() => checkQuota(usage.replace('100%', '0%')), /skipped/);
+  assert.throws(() => checkQuota(usage.replace('1%', 'disabled')), /Cannot confirm/);
+  assert.throws(() => checkQuota(''), /Cannot confirm/);
+});
 
 const repository = { nameWithOwner: REPO, isPrivate: false, url: `https://github.com/${REPO}` };
 const pr = { url: `${repository.url}/pull/1`, headRefOid: 'a'.repeat(40), baseRefOid: 'b'.repeat(40),
