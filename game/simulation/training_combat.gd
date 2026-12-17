@@ -60,8 +60,10 @@ static func _board(state: Dictionary, rules: Dictionary, landings: Array, events
 
 static func _strike(f: Dictionary, hit: Dictionary, tick: int, events: Array) -> void:
 	f.damage = mini(999, f.damage + hit.damage)
-	f.last_hit = hit.source
-	f.credit_until = tick + 300
+	# An unassisted prop hit neither steals credit nor extends the deadline.
+	if hit.source >= 0 and hit.source != f.slot:
+		f.last_hit = hit.source
+		f.credit_until = tick + 300
 	var force := 10 + int(hit.damage) + floori(f.damage / 5.0)
 	if hit.board:
 		force += 22

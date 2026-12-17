@@ -71,14 +71,17 @@ static func move(f: Dictionary, kit: Dictionary, arena: Dictionary, mask: int) -
 		return false
 	for pad in arena.platforms:
 		if 2 * absi(f.x - int(pad.x)) <= int(pad.width) and old_y >= pad.y and f.y <= pad.y:
-			_land(f, kit, int(pad.y))
+			_land(f, kit, int(pad.y), was_grounded)
 			return false
 	if f.x >= arena.deck.left and f.x <= arena.deck.right and old_y >= 0 and f.y <= 0:
-		_land(f, kit, 0)
+		_land(f, kit, 0, was_grounded)
 		return not was_grounded
 	return false
 
-static func _land(f: Dictionary, kit: Dictionary, height: int) -> void:
+static func _land(f: Dictionary, kit: Dictionary, height: int, was_grounded: bool) -> void:
+	if not was_grounded and f.action != "hit":
+		f.last_hit = -1
+		f.erase("credit_until")
 	f.y = height
 	f.vy = 0
 	f.grounded = true

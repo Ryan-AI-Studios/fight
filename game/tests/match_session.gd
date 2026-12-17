@@ -9,6 +9,35 @@ static func run(check: Callable) -> void:
 	_play(config, check)
 	_rollback(config, check)
 	_input_edges(config, check)
+	_stall(config, check)
+	_credit(config, check)
+
+static func _stall(config: Dictionary, check: Callable) -> void:
+	check.call(not Session.new({}, 2).is_valid(), "reject missing spawn data")
+	var session := Session.new(config, 2)
+	for tick in range(Session.HISTORY):
+		check.call(session.step([0, 0]), "within rollback window")
+	var before := session.fingerprint()
+	check.call(not session.step([0, 0]) and session.fingerprint() == before, "full window stalls without mutation")
+	check.call(session.correct(1, 0, Move.JUMP) and session.state.fighters[0].y > 0, "oldest prediction remains correctable")
+	session.confirm_through(1)
+	check.call(session.step([0, 0]) and not session.step([0, 0]), "one confirmation frees one tick")
+
+static func _credit(config: Dictionary, check: Callable) -> void:
+	var game = _setup(config)
+	var gus: Dictionary = game.state.fighters[1]
+	gus.last_hit = 0
+	gus.credit_until = 240
+	game.state.board.arrow = -1
+	for tick in range(30):
+		game.step_local([0, Move.SPECIAL if tick == 0 else 0])
+	check.call(gus.damage == 15 and gus.last_hit == 0 and gus.credit_until == 240, "prop preserves earlier opponent credit and expiry")
+	gus.action = "idle"
+	gus.x = -300
+	gus.y = 1
+	gus.vy = -2
+	game.step_local([0, 0])
+	check.call(gus.grounded and gus.last_hit == -1, "safe landing clears credit")
 
 static func _input_edges(config: Dictionary, check: Callable) -> void:
 	var centered := config.duplicate(true)
@@ -37,7 +66,7 @@ static func _reversal(config: Dictionary, check: Callable) -> void:
 	for start in [12, 22, 23, 24]:
 		var game = _setup(config)
 		for tick in range(1, 31):
-			game.step([Move.SPECIAL if tick == start else 0, Move.SPECIAL if tick == 1 else 0])
+			game.step_local([Move.SPECIAL if tick == start else 0, Move.SPECIAL if tick == 1 else 0])
 		var reversed: bool = start < 23
 		var launched := int(reversed)
 		var fighters: Array = game.state.fighters
@@ -45,10 +74,10 @@ static func _reversal(config: Dictionary, check: Callable) -> void:
 		check.call(fighters[launched].damage == 15 and fighters[1 - launched].damage == 0, "one launch per slam")
 		check.call(fighters[launched].last_hit == 1 - launched, "board attributes knockout")
 		check.call(game.state.board.reset == 45, "slam starts 45 full ticks of reset")
+		var events := []
 		for i in range(45):
-			game.step([0, 0])
+			events.append_array(game.step_local([0, 0]))
 		check.call(game.state.board.reset == 0, "ready after 45 ticks")
-		var events: Array = game.confirm_through(75)
 		check.call(events.filter(func(e): return e.kind == "ready").size() == 1, "exactly one ready cue")
 
 static func _riders(config: Dictionary, check: Callable) -> void:
@@ -57,25 +86,25 @@ static func _riders(config: Dictionary, check: Callable) -> void:
 	for i in range(8):
 		game.state.fighters[i].x = lineup[i]
 	for tick in range(1, 31):
-		game.step([0, Move.SPECIAL if tick == 1 else 0, 0, 0, 0, Move.JUMP if tick == 30 else 0, 0, 0])
+		game.step_local([0, Move.SPECIAL if tick == 1 else 0, 0, 0, 0, Move.JUMP if tick == 30 else 0, 0, 0])
 	for i in range(8):
 		check.call(game.state.fighters[i].damage == (15 if i in [2, 3] else 0), "rider boundaries %d" % i)
 	var empty = _setup(config)
 	empty.state.fighters[0].x = 0
 	for tick in range(30):
-		empty.step([0, Move.SPECIAL if tick == 0 else 0])
+		empty.step_local([0, Move.SPECIAL if tick == 0 else 0])
 	check.call(empty.state.fighters[0].damage == 0 and empty.state.board.reset == 45, "empty end protects pivot")
-	empty.step([Move.SPECIAL, 0])
+	empty.step_local([Move.SPECIAL, 0])
 	for tick in range(7):
-		empty.step([0, 0])
+		empty.step_local([0, 0])
 	check.call(empty.state.board.arrow == 1, "shove cannot flip a resetting board")
 
 static func _play(config: Dictionary, check: Callable) -> void:
 	var game := Session.new(config, 2)
 	for tick in range(17):
-		game.step([Move.RIGHT, Move.LEFT])
+		game.step_local([Move.RIGHT, Move.LEFT])
 	for tick in range(6):
-		game.step([Move.JAB if tick == 0 else 0, 0])
+		game.step_local([Move.JAB if tick == 0 else 0, 0])
 	check.call(game.state.fighters[1].damage == 3, "jab contacts once over two active ticks")
 	game.step([Move.JUMP, 0])
 	var air := Session.new(config, 2)
@@ -88,7 +117,7 @@ static func _play(config: Dictionary, check: Callable) -> void:
 	var fall := Session.new(config, 2)
 	for stock in range(3):
 		while fall.state.winner == -1 and fall.state.fighters[0].stocks == 3 - stock and fall.state.tick < 400:
-			fall.step([Move.LEFT, 0])
+			fall.step_local([Move.LEFT, 0])
 		check.call(fall.state.fighters[0].stocks == 2 - stock, "fall costs exactly one life")
 	check.call(fall.state.winner == 1, "last survivor wins")
 	var tie := Session.new(config, 2)
@@ -106,8 +135,14 @@ static func _rollback(config: Dictionary, check: Callable) -> void:
 			session.state.fighters[7].x = -175
 			session.state.fighters[1].damage = 100
 			session.state.fighters[1].stocks = 1
+		var expected := []
+		var confirmed := []
 		for tick in range(1, 30 + depth):
 			var row := [Move.SPECIAL if tick == 22 else 0, Move.SPECIAL if tick == 1 else 0, 0, 0, 0, 0, 0, 0]
+			if tick < 30:
+				expected.append_array(clean.step_local(row))
+				confirmed.append_array(late.step_local(row))
+				continue
 			clean.step(row)
 			# The extra rider escapes the predicted launch, then takes it on replay.
 			row[7] = Move.JUMP if tick == 30 else 0
@@ -116,12 +151,13 @@ static func _rollback(config: Dictionary, check: Callable) -> void:
 		check.call(late.state.fighters[7].damage == 0 and clean.state.fighters[7].damage == 15, "late jump changes riders")
 		check.call(late.correct(30, 7, 0), "restore %d ticks" % depth)
 		check.call(clean.fingerprint() == late.fingerprint(), "corrected hash matches")
+		expected.append_array(clean.confirm_through(clean.state.tick))
+		confirmed.append_array(late.confirm_through(late.state.tick))
 		for tick in range(45):
 			var none := [0, 0, 0, 0, 0, 0, 0, 0]
-			clean.step(none)
-			late.step(none)
-		var confirmed: Array = late.confirm_through(late.state.tick)
-		check.call(confirmed == clean.confirm_through(clean.state.tick), "same confirmed effects")
+			expected.append_array(clean.step_local(none))
+			confirmed.append_array(late.step_local(none))
+		check.call(confirmed == expected, "same confirmed effects")
 		if depth == 7:
 			var digest := JSON.stringify([clean.fingerprint(), confirmed], "", true).sha256_text()
 			print("Eight-slot reversal replay ", digest)

@@ -40,14 +40,13 @@ func _physics_process(_delta: float) -> void:
 	if command.pause:
 		_paused = not _paused
 	if (not _paused or command.step) and int(session.state.get("winner", -1)) == -1:
-		session.step(command.inputs)
-		session.confirm_through(int(session.state.tick))
+		session.step_local(command.inputs)
 	_present()
 
 func _restart() -> void:
 	_paused = false
 	session = Session.new(_config, 2)
-	if session.state.is_empty():
+	if not session.is_valid():
 		push_error("Training requires two valid spawn slots.")
 		set_physics_process(false)
 		return

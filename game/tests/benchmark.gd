@@ -72,10 +72,12 @@ func _sample(config: Dictionary, sample: int) -> int:
 	var clean := Session.new(config, 8, sample + 1)
 	var predicted := Session.new(config, 8, sample + 1)
 	var prelude := sample % 64
+	var clean_events := []
+	var predicted_events := []
 	for tick in range(1, prelude + 1):
 		var row := _inputs(clean, tick, sample)
-		clean.step(row)
-		predicted.step(row)
+		clean_events.append_array(clean.step_local(row))
+		predicted_events.append_array(predicted.step_local(row))
 		_activity(clean)
 	# Select a grounded idle actor so the changed input is actually consumed.
 	var slot := _candidate(clean)
@@ -84,14 +86,12 @@ func _sample(config: Dictionary, sample: int) -> int:
 			break
 		prelude += 1
 		var row := _inputs(clean, prelude, sample)
-		clean.step(row)
-		predicted.step(row)
+		clean_events.append_array(clean.step_local(row))
+		predicted_events.append_array(predicted.step_local(row))
 		_activity(clean)
 		slot = _candidate(clean)
 	if slot < 0:
 		return _fail(sample, "no active correction candidate")
-	var clean_events: Array = clean.confirm_through(prelude)
-	var predicted_events: Array = predicted.confirm_through(prelude)
 	if clean_events != predicted_events:
 		return _fail(sample, "prelude event mismatch")
 	var corrected_tick := prelude + 1

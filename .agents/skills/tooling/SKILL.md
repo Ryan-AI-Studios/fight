@@ -13,7 +13,7 @@ Check the actual execution location from the task client. Linux alone cannot ide
 
 ## Route by capability
 
-Read [decision and PR reviews](references/advice.md) for Fable and Neon, including quota checks, safe prompts and local Markdown notes. For Meshy use the desktop app through the local Meshy skill when present. The owner prefers its subscription allowance. Do not substitute CLI or API generation. Check the [environment exercise](../../../docs/framework.md#first-environment-art-test) before spending credits.
+Read [decision and PR reviews](references/advice.md) for Fable and Neon decisions, PR fallback through Sonnet or OpenCode DeepSeek, quota checks, safe prompts and local Markdown notes. For Meshy use the desktop app through the local Meshy skill when present. The owner prefers its subscription allowance. Do not substitute CLI or API generation. Check the [environment exercise](../../../docs/framework.md#first-environment-art-test) before spending credits.
 
 For shared status use the [WhiteBoard skill](../whiteboard/SKILL.md) on the configured laptop only. A successful read proves connectivity. Confirm writes separately when authorized. Keep board credentials out of agent assignments and CI.
 
@@ -28,7 +28,9 @@ For shared status use the [WhiteBoard skill](../whiteboard/SKILL.md) on the conf
 | Laptop and real hardware | Controller hot-plugging, display latency, audio, performance, restricted SDKs, signing and storefront work | A headless pass cannot verify these. Keep private tools and accounts local. |
 | Hosted asset services | Meshy and Tripo may have laptop clients | A paid subscription can still consume credits. Avoid paid or credit-consuming jobs without separate authorization. Prefer existing assets and free tools. |
 
-## Cloud checks
+## Native compilers
+
+When comparing native toolchains, check the actual host. On the laptop `rustc --version` and `cargo --version` worked. A missing `cl` on PATH overlooked installed MSVC tools. Use Visual Studio Installer's `vswhere.exe -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property displayName` to check components. Installation alone establishes neither engine compatibility nor a speed advantage. Follow the [profiling decision](../../../docs/adr/0006-profile-before-native-code.md) before adding native dependencies.
 
 Read `docs/development.md` for the shared environment and checkout flow. On a Codex CLI with `--cloud` in `codex exec --help`, a bounded read-only inventory can use the following command.
 

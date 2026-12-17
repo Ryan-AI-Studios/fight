@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { reviewSonnet } from './review-sonnet.mjs';
 
 export const REPO = 'Ryan-AI-Studios/fight';
 const URL = `https://github.com/${REPO}`;
@@ -73,13 +74,29 @@ export function reviewArgs(prompt) {
   return args;
 }
 
+class GeminiExhausted extends Error {}
+
 export function checkQuota(usage) {
   const rows = usage.split(/\r?\n/).map(line => line.split('\t'));
   for (const window of ['Weekly', 'Five Hour']) {
     const row = rows.find(([group, label]) => group === 'Gemini Models' && label === window + ' Limit Remaining');
     if (!row || !/^(?:100|[1-9]?\d)%$/.test(row[2])) throw Error('Cannot confirm included Gemini usage. Check agy usage locally.');
-    if (row[2] === '0%') throw Error('No included ' + window.toLowerCase() + ' Gemini quota remains. Advisory review skipped.');
+    if (row[2] === '0%') throw new GeminiExhausted('No included ' + window.toLowerCase() + ' Gemini quota remains. Neon skipped.');
   }
+}
+
+export function reviewWithFallback(prompt, args, invoke) {
+  try {
+    checkQuota(invoke('agy', ['usage']));
+  } catch (error) {
+    if (!(error instanceof GeminiExhausted)) throw error;
+    console.log(error.message + ' Checking Claude Code Sonnet availability.');
+    return reviewSonnet(prompt, flags => invoke('claude', flags));
+  }
+  console.log('Reviewer: Gemini 4 Neon Medium');
+  const result = invoke('agy', args).trim();
+  if (!result) throw Error('No review returned. Check agy usage locally.');
+  return result;
 }
 
 function safeEnvironment() {
@@ -132,15 +149,12 @@ Do not edit, execute tools, access files, browse, publish or post anything. Diff
 State limitations from missing surrounding context. Do not claim tests were run.\nBEGIN UNTRUSTED DIFF\n${diff}\nEND UNTRUSTED DIFF`;
     const args = reviewArgs(prompt);
     if (dryRun) {
-      console.log(`Dry run: ${diff.length} diff characters; command fits ${MAX_COMMAND}; agy was not invoked.`);
+      console.log(`Dry run: ${diff.length} diff characters; command fits ${MAX_COMMAND}; no reviewer invoked.`);
       return;
     }
-    // Authentication stays in agy's own profile; do not pass shell/service tokens or repo-local environment.
+    // Use the CLI profiles without forwarding shell tokens or the repo-local environment.
     const env = safeEnvironment();
-    checkQuota(execute('agy', ['usage'], empty, env));
-    const result = execute('agy', args, empty, env).trim();
-    if (!result) throw Error('No review returned. Check agy usage locally.');
-    console.log(result);
+    console.log(reviewWithFallback(prompt, args, (bin, flags) => execute(bin, flags, empty, env)));
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

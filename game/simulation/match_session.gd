@@ -10,13 +10,27 @@ var _events := {}
 var _confirmed := 0
 
 func _init(config: Dictionary, slots: int, seed_value := 1) -> void:
+	if not config.get("arena") is Dictionary or not config.arena.get("spawn_x") is Array:
+		return
 	if slots < 2 or slots > 8 or slots > config.arena.spawn_x.size():
 		return
 	_rules = config.duplicate(true)
 	state = Match.initial(_rules, slots, seed_value)
 
+func is_valid() -> bool:
+	return not state.is_empty()
+
+# Offline play has authoritative inputs and releases effects immediately.
+func step_local(inputs: Array) -> Array:
+	if not is_valid() or state.tick != _confirmed or not step(inputs):
+		return []
+	return confirm_through(state.tick)
+
 func step(inputs: Array) -> bool:
-	if state.is_empty() or inputs.size() != state.fighters.size():
+	if not is_valid() or inputs.size() != state.fighters.size():
+		return false
+	# Wait for confirmation instead of losing the oldest correctable input.
+	if state.tick - _confirmed >= HISTORY:
 		return false
 	for mask in inputs:
 		if not mask is int or mask < 0 or mask > 63:
@@ -25,8 +39,6 @@ func step(inputs: Array) -> bool:
 	_before[tick] = state.duplicate(true)
 	_inputs[tick] = inputs.duplicate()
 	_events[tick] = Match.advance(state, _rules, inputs)
-	_before.erase(tick - HISTORY)
-	_inputs.erase(tick - HISTORY)
 	return true
 
 func correct(tick: int, slot: int, mask: int) -> bool:

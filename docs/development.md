@@ -76,7 +76,7 @@ Keep this map short. Update affected entries when code moves. Update the relevan
 
 ## Merge and source checks
 
-The [main ruleset](https://github.com/Ryan-AI-Studios/fight/rules/29760347) requires a PR, resolved review conversations and a passing up-to-date GitHub Actions `check`. Zero approvals are required. No bypass, deletion or force push on main. After an update verify the head SHA and rerun checks. Preserve the aggregate job name. The [workflow](../.github/workflows/verify.yml) runs the same verifier on Windows and Linux, including a reference match digest, a playable scene test and source guards. Keep the [Neon review](../.agents/skills/tooling/references/advice.md#pr-review) advisory.
+The [main ruleset](https://github.com/Ryan-AI-Studios/fight/rules/29760347) requires a PR, resolved review conversations and a passing up-to-date GitHub Actions `check`. Zero approvals are required. No bypass, deletion or force push on main. After an update verify the head SHA and rerun checks. Preserve the aggregate job name. The [workflow](../.github/workflows/verify.yml) runs the same verifier on Windows and Linux, including a reference match digest, a playable scene test and source guards. Keep the [local PR review](../.agents/skills/tooling/references/advice.md#pr-review) advisory.
 
 When a module begins mixing independent responsibilities, extract one with a narrow interface and tests before extending it. Look for unrelated state, duplicate setup or a change that keeps touching several unrelated features. Do this even below 300 lines. For example, separate action selection, contact resolution and scoring. Preserve behavior with replay and focused checks. Avoid arbitrary numbered parts and compressed statements.
 
