@@ -1,6 +1,6 @@
 # Project instructions
 
-Start with the repository's [onboarding skill](.agents/skills/onboarding/SKILL.md). Keep it current in the same change when a workflow, setup step, lasting owner preference or recurring fix changes.
+Start with the repository's [onboarding skill](.agents/skills/onboarding/SKILL.md). As soon as a repeatable mistake, setup fix or lasting preference is understood, update the relevant repository skill in the same change. Record the symptom, the check that distinguishes it and the verified remedy or remaining limitation. Read those notes before retrying. Keep private details out of shared files.
 
 Before planning, review [Active](.agents/skills/onboarding/references/Active.md), [Planned](.agents/skills/onboarding/references/Planned.md) and [Deferred](.agents/skills/onboarding/references/Deferred.md). Fold eligible deferred work into the plan. Move completed work to [Archived](.agents/skills/onboarding/references/Archived.md) with evidence. Keep unfinished parts visible. Use [tooling](.agents/skills/tooling/SKILL.md) to check the current machine and update it when a reusable setup changes.
 

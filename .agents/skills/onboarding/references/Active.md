@@ -4,4 +4,3 @@ Each row identifies the owner and the next concrete check. A shared file has one
 
 | ID | Outcome | Owner and next check |
 | --- | --- | --- |
-| OPS-002 | Verify the published branch in an independent cloud checkout. | Codex integrator on design/match-rules. Confirm the requested SHA, machine inventory, skill visibility and Godot results. |

@@ -19,10 +19,14 @@ Run from the repository root. Read AGENTS.md and docs/development.md. For depend
 
 ## Verify the checkout
 
+Compare the worker's `git rev-parse HEAD` with the requested SHA before running project checks. Seeing the branch via `git ls-remote` only proves remote visibility. A passing test on another commit belongs to that commit alone. A read-only worker can review source or run design checks on files it already has. Check the [tooling recovery notes](../tooling/SKILL.md#cloud-failures) before retrying a missing revision, blocked write or setup failure.
+
 Use Node 26. Run `node tools/verify.mjs --setup` on a fresh Linux or Windows x64 checkout with the official archives accessible, then `node tools/verify.mjs` for repeat runs. For design-only tasks `node tools/check-design.mjs` does not need the editor. See docs/development.md for Codex Cloud, Antigravity, Claude Code and local OpenCode. Use the same tests across workers. GitHub Actions checks Linux separately.
 
 For a springboard change, compare the contacts immediately before, on and after the slam. Confirm that a tied contact preserves the current arrow and awards no reversal. A successful reversal that launches Gus out credits Ruckus.
 
 ## Return the task
+
+Separate the cloud task's results from GitHub Actions, even if both use Linux. Report the revision each tested. Include any repeatable failure and the corresponding skill update. If the assigned worker cannot edit skills, send the correction to the integrator to apply during the handoff.
 
 Report the revision, files changed, checks and their outcomes. Call out anything unverified and give one short exercise in plain language for the owner to play on the laptop. Keep branch publication, account connections and paid actions within the owner's authorization.

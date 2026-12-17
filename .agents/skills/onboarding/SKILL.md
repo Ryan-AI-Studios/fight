@@ -28,6 +28,7 @@ Read [tooling](../tooling/SKILL.md) before setup, choosing a worker or running p
 - For portable assignments, cloud availability checks, or returns, read [fight-handoff](../fight-handoff/SKILL.md) and `docs/development.md` in full. Prefer Codex Cloud for independent work with an accessible base. If a remote cannot see the files, give it a self-contained test case when possible. Continue locally if no suitable worker is available.
 - Use the least costly capable subagent when useful and authorized. Try Luna for bounded writing, fixture audits and straightforward edits. Consider Terra for visual review and Sol for intertwined implementation and tests. Choose from the actual available models. Give each worker exclusive files, one outcome and a check. The integrator reviews the combined changes.
 - Record where each task ran and what evidence came back. A local subagent, an automated workflow and a remote coding session are different. Keep the owner's OpenCode configuration intact.
+- Proceed with useful work within the owner's no-extra-cost limit. Do not purchase credits, activate paid services, raise spending limits or consume paid asset credits on the strength of that preference.
 - Reserve real controller, display, latency, sound and private platform checks for the laptop. Keep credentials, signing, restricted SDKs and paid asset jobs out of shared checkouts. Check `docs/dependencies.md` before adopting software.
 
 ## Keep design and code together
@@ -41,7 +42,9 @@ Read [tooling](../tooling/SKILL.md) before setup, choosing a worker or running p
 
 Run `node tools/verify.mjs --setup` for the first Windows or Linux x64 setup using Node 26. Repeat with `node tools/verify.mjs`. For a design-only checkout without Godot, use `node tools/check-design.mjs`. Report the checks actually run, their scope and any hardware gaps.
 
-Update this skill in the same change whenever a reusable workflow, owner preference, setup command, tool requirement or recurring fix changes. Correct obsolete instructions where they live. Keep lengthy procedures in focused references and link them here with a reason to open them. Keep the skill map below current. Recheck links and commands from the repository root.
+Capture reusable lessons as soon as the evidence is clear. Update the skill that owns the procedure in the same change. Record the symptom, how to recognize it, and the verified next action. Label unresolved limitations explicitly. Replace stale guidance at its source so the next worker can avoid the failed attempt. If the worker is read-only, return the exact proposed correction to the integrator. The integrator applies it before archiving.
+
+Keep lengthy procedures in focused references and link them here with a reason to open them. Keep the skill map below current. Recheck links and commands from the repository root. Store task status in the four lists and lasting procedures in the skills.
 
 | Local skill | When to read it |
 | --- | --- |
