@@ -1,8 +1,25 @@
 # Dependency register
 
-Reviewed 15 December 2026. The repository includes a headless Godot project, a springboard rule and portable checks. No third-party game plugins or platform SDKs are required.
+Dependency review of 15 December 2026. The repository includes headless Godot simulations, fighter and arena data, profile prototypes and portable checks. No third-party game plugins or platform SDKs are required for the prototype.
 
 **Approved.** Start the Windows prototype in standard Godot 4.8 with GDScript and no third-party game add-ons. Use the same engine release for headless tests on a cloud machine. Start with local play, recorded inputs and replay checks. Keep Steam and Xbox services behind separate interfaces so unplugging the network never takes away couch play.
+
+## Target stack and verification
+
+Use this as a target for the first shipping build. Keep the approved core small. Candidates below still need a compatibility test and a cost decision before adoption.
+
+| Layer | Intended shape | What proves it |
+| --- | --- | --- |
+| Combat | Typed GDScript on pinned Godot standard. Feed slot inputs, fixed ticks, explicit random state and versioned data into the XY simulation. | Compare clean and corrected replays per tick. Profile eight players with seven ticks resimulated on target hardware. Only consider compiled code for a measured bottleneck. |
+| Presentation | Focused Godot scenes for 3D fighters, animation, arenas, camera, HUD and audio. Use Blender and GLB for game-ready assets. | Check poses against XY hitboxes, readability at the widest zoom and one confirmed sound per hit after a correction. |
+| Local systems | Input adapters, versioned local saves, replay inputs and rules revisions. Keep offline play functional without platform services. | Try a clean Windows export offline, reconnect controllers and exercise save migrations. Verify old replay compatibility explicitly. |
+| Multiplayer | Prototype game-owned prediction, snapshots and rollback. Compare a direct duel with host-bundled group inputs. Evaluate Steam Networking Sockets and relay behind a transport interface. | Test two, four and eight slots with late inputs, loss, disconnects and host replacement. Relay delivery alone cannot establish deterministic rollback. |
+| Online records | Separate ranked results, leaderboards and community publishing from combat. Start with local fakes. Choose a service only after validating ownership, moderation, privacy, operating cost and offline fallback. | Exercise rejection, unavailable services and recovery. No production backend or zero-cost hosting commitment has been made. |
+| Distribution | Steam on Windows first. Keep Xbox sign-in, storage, networking and achievements behind platform interfaces. | Test a real Steam build. Recheck the console port, licensing, certification and hardware before scheduling Xbox delivery. |
+
+Follow Godot's [typed scripting](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/static_typing.html) and [scene organization](https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html) guidance. Consult Valve's [relay documentation](https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay) before assuming the same arrangement covers a second store.
+
+**Enforcement.** The [simulation checker](../tools/check-simulation.mjs) checks the 60 Hz setting and looks for common direct dependencies on live input, clocks, scene nodes, files, platform calls and global randomness. It scans source text. It cannot prove determinism, detect all indirect dependencies or measure latency. Reviewers still check data ownership, types, scene boundaries and test quality. The [full verifier](../tools/verify.mjs) runs the design and simulation checks. A passing branch workflow only becomes a mandatory merge condition when repository rules require it.
 
 ## First milestone
 

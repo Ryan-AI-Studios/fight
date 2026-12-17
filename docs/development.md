@@ -45,6 +45,22 @@ If the base differs, work on a matching subset or use a self-contained problem w
 | Networking | Replay hashes, simulated loss, late input, reconnect and host-migration scenarios | Real households, Steam sessions, controller combinations, latency, frame spikes and offline startup. |
 | Shipping | Release checklist, notice inventory, changelog draft, build scripts without secrets | Restricted SDKs, authorized hardware, signing, storefront accounts, certification and publishing. |
 
+## Parallel assignments
+
+Start from the same verified commit and agree on inputs, units, output events and one concrete example. Each worker gets a branch and isolated checkout or worktree. The integrator records one row per independent task in Active, including its owner, files and acceptance check. Keep one writer per shared file.
+
+| First playable work | Files owned | Can start when |
+| --- | --- | --- |
+| Springboard rules | Board simulation and its dedicated test file | Rider IDs, contact ticks, arrow direction and launch results are agreed. |
+| Stage data | Stunt Rig layout data and loader tests | Both workers use the same stable board and ledge IDs. |
+| Controller input | Input adapter and recorded two-player fixtures | Player slots and button events are agreed. Hardware checks run locally. |
+| Presentation | Placeholder fighter and arena scenes | A small fixed example supplies both poses and a launch event. |
+| Integration | Main scene, project settings, shared runner, work lists and handoff | Integrate each dependency in order. Rerun verification against the combined revision. |
+
+Use separate files for new tests. Give the integrator the registration change for the shared runner. If two changes require the same scene or data contract, split the shared change out first or serialize them. An available agent can review another branch read-only while its author works. Never count a worker's clean result as a test of the combined revision.
+
+The laptop integrator can use [WhiteBoard](../.agents/skills/whiteboard/SKILL.md) for status and genuine owner decisions. Keep credentials on the configured machine. The board does not schedule work or prevent edit conflicts.
+
 ## Where to start in the code
 
 Read the [current handoff](../.agents/skills/onboarding/references/current-state.md) for the immediate task. Use function names to locate the implementation and its checks in the [test runner](../game/tests/run.gd). Read the function and its callers before editing.

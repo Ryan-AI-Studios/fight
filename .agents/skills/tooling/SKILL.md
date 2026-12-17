@@ -13,6 +13,8 @@ Check the actual execution location from the task client. Linux alone cannot ide
 
 ## Route by capability
 
+For shared status use the [WhiteBoard skill](../whiteboard/SKILL.md) on the configured laptop only. A successful read proves connectivity. Confirm writes separately when authorized. Keep board credentials out of agent assignments and CI.
+
 | Where | What to use | What to verify |
 | --- | --- | --- |
 | Any checkout | Git, Node 26 and the built-in design checker | Confirm the requested branch and revision, read AGENTS.md and run `node tools/check-design.mjs`. No npm dependencies. |

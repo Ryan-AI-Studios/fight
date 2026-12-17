@@ -18,6 +18,8 @@ Read [Active](references/Active.md), [Planned](references/Planned.md) and [Defer
 
 Current state is a snapshot of the last handoff. An Active row may belong to another worker who is still editing. Respect the named owner and follow your specific assignment. When resuming the project without an assignment, use the next action only after checking that its ID is still open and its files are free. A review request does not transfer ownership.
 
+For parallel work, follow [parallel assignments](../../../docs/development.md#parallel-assignments). If WhiteBoard is configured on the laptop, read [whiteboard](../whiteboard/SKILL.md) and check pending answers before resuming a decision-dependent task. Keep the lists authoritative even when the board is down.
+
 1. Check every deferred trigger against the upcoming work. Fold related work into the plan when it fits, preserving its ID and acceptance check. Leave the rest deferred with a concrete reason to revisit.
 2. Give each outcome a stable ID such as PLAY-004. Add one table row to Planned with a testable outcome. Move that row to Active when someone starts. Include the owner, scope and next check. Check for overlapping work before claiming files.
 3. Move verified work from Active to Archived with evidence. If the entire item slips, move it to Deferred with its reason and trigger. For a partial result, archive only what passed and give each postponed part its own linked ID in Deferred. Resume deferred work through Planned or directly in Active if starting now.
@@ -34,6 +36,8 @@ Read [tooling](../tooling/SKILL.md) before setup, choosing a worker or running p
 - Reserve real controller, display, latency, sound and private platform checks for the laptop. Keep credentials, signing, restricted SDKs and paid asset jobs out of shared checkouts. Check `docs/dependencies.md` before adopting software.
 
 ## Keep design and code together
+
+Use the [target stack](../../../docs/dependencies.md#target-stack-and-verification) to separate approved dependencies from proposals. The source checks catch common direct simulation dependencies. Review indirect calls and prove replay behavior separately. For new shared interfaces, agree on example inputs and outputs before dividing work.
 
 - Check `docs/fighters/README.md` before changing a move. Follow the fighter's guide and corresponding data and tests. Preserve the shared 22 inputs and check move names across the cast. Clearly identify design-only content.
 - Authoritative play uses 60 ticks per second and XY contacts. Keep camera, audio and animation outside the simulation. For changes to play, compare a clean replay with corrections four through seven ticks late. Include a controller exercise.
@@ -56,4 +60,5 @@ Keep lengthy procedures in focused references and link them here with a reason t
 | --- | --- |
 | onboarding | Start or resume the project and maintain these conventions. |
 | [tooling](../tooling/SKILL.md) | Check laptop, cloud, service and hardware capabilities. |
+| [whiteboard](../whiteboard/SKILL.md) | Check shared Fight status, retrieve decisions and verify authorized reports. |
 | [fight-handoff](../fight-handoff/SKILL.md) | Divide, verify or integrate portable work and dependency reviews. |

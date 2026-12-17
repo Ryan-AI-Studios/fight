@@ -6,7 +6,7 @@ Updated 2026-12-16 on `design/match-rules`. Compare the checkout with the [work 
 
 **Next action.** PLAY-001 starts with extending [springboard.gd](../../../../game/simulation/springboard.gd) to track riders and reset the board after a slam. Test empty and occupied ends, protected floor, one launch per rider and one score after replay. Keep the [frame 22 and 23 cases](../../../../docs/fighters/README.md#springboard-reversal) distinct.
 
-**Verified.** Windows and [Linux Actions](https://github.com/Ryan-AI-Studios/fight/actions/runs/49952745933) passed 5,681 simulation checks at `9003086`. The [code map](../../../../docs/development.md#where-to-start-in-the-code) points to the existing tests.
+**Verified.** Windows and [Linux Actions](https://github.com/Ryan-AI-Studios/fight/actions/runs/49954504153) passed 5,681 simulation checks at `ed0f986`. The [code map](../../../../docs/development.md#where-to-start-in-the-code) points to the existing tests. See OPS-005 in [Archived](Archived.md) for the new source checks and WhiteBoard read.
 
 **Blocked.** OPS-003 needs a writable, identified cloud checkout of the intended revision. The local matchup can proceed independently.
 

@@ -14,6 +14,8 @@ The [first playable matchup](docs/game-plan.md#first-playable-matchup) pairs [Ru
 
 ## Development
 
+See the [target stack and verification](docs/dependencies.md#target-stack-and-verification), [parallel assignments](docs/development.md#parallel-assignments) and [optional WhiteBoard workflow](.agents/skills/whiteboard/SKILL.md).
+
 Follow the [current work](.agents/skills/onboarding/references/Active.md), [upcoming work](.agents/skills/onboarding/references/Planned.md), [deferred items](.agents/skills/onboarding/references/Deferred.md) and [completed work](.agents/skills/onboarding/references/Archived.md). The [tooling guide](.agents/skills/tooling/SKILL.md) explains what to run in the cloud and on the laptop.
 
 Start with the [repository onboarding skill](.agents/skills/onboarding/SKILL.md). The [roster](docs/game-plan.md#meet-the-performers) has written plans for 17 fighters. The newest playtest proposals cover [Madame Strings](docs/fighters/madame-strings.md), [Madame Shatter](docs/fighters/madame-shatter.md) and [Professor Ribbit](docs/fighters/professor-ribbit.md).

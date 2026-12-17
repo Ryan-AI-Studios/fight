@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkWork } from './check-work.mjs';
+import { checkSimulation } from './check-simulation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(resolve(root, file), 'utf8');
@@ -30,6 +31,10 @@ for (const file of documents) {
 }
 console.log(documents.length, 'documents and', links, 'local links checked');
 console.log('Work lists', checkWork(read));
+const simFiles = readdirSync(join(root, 'game/simulation'), { recursive: true })
+  .filter(file => file.endsWith('.gd')).map(file => join('game/simulation', file));
+checkSimulation(read('game/project.godot'), simFiles.map(file => [file, read(file)]));
+console.log(simFiles.length, 'simulation files checked for direct engine and service dependencies');
 
 const plan = read('docs/game-plan.md');
 const glossary = read('GLOSSARY.md');
