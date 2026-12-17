@@ -30,7 +30,9 @@ For shared status use the [WhiteBoard skill](../whiteboard/SKILL.md) on the conf
 
 ## Native compilers
 
-When comparing native toolchains, check the actual host. On the laptop `rustc --version` and `cargo --version` worked. A missing `cl` on PATH overlooked installed MSVC tools. Use Visual Studio Installer's `vswhere.exe -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property displayName` to check components. Installation alone establishes neither engine compatibility nor a speed advantage. Follow the [profiling decision](../../../docs/adr/0006-profile-before-native-code.md) before adding native dependencies.
+When comparing native toolchains, check the actual host. On the laptop `rustc --version` and `cargo --version` worked. MSVC can be installed even when `cl` is missing from PATH. Use Visual Studio Installer's `vswhere.exe -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property displayName` to check components. Installation alone establishes neither engine compatibility nor a speed advantage. Follow the [profiling decision](../../../docs/adr/0006-profile-before-native-code.md) before adding native dependencies.
+
+## Cloud checks
 
 Read `docs/development.md` for the shared environment and checkout flow. On a Codex CLI with `--cloud` in `codex exec --help`, a bounded read-only inventory can use the following command.
 
