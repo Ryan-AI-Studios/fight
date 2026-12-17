@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -51,14 +51,20 @@ test('scanner skips caches, main rejects stale caps, CLI resolves its checkout; 
       writeFileSync(resolve(directory, name), source(10));
     }
     assert.deepEqual([...scanSources(directory).keys()], ['game/nested/a.gd', 'tools/a.mjs']);
-    const module = fileURLToPath(new URL('../check-size.mjs', import.meta.url));
     const result = spawnSync(process.execPath, ['--input-type=module', '-e',
       `import { main } from ${JSON.stringify(new URL('../check-size.mjs', import.meta.url).href)}; process.exitCode = main(process.argv[1]);`, directory], { encoding: 'utf8' });
     assert.equal(result.status, 1, result.stderr);
     assert.match(result.stderr, /obsolete legacy cap/);
-    const cli = spawnSync(process.execPath, [module], { encoding: 'utf8', cwd: directory });
+    // Exercise checkout resolution against a tiny fixture instead of rescanning every game file.
+    const module = resolve(directory, 'tools/check-size.mjs');
+    copyFileSync(fileURLToPath(new URL('../check-size.mjs', import.meta.url)), module);
+    for (const [path, { cap }] of Object.entries(LEGACY_CAPS)) {
+      mkdirSync(dirname(resolve(directory, path)), { recursive: true });
+      writeFileSync(resolve(directory, path), source(cap));
+    }
+    const cli = spawnSync(process.execPath, [module], { encoding: 'utf8', cwd: tmpdir() });
     assert.equal(cli.status, 0, cli.stderr);
-    assert.match(cli.stdout, /Source size: \d+ files/);
+    assert.match(cli.stdout, new RegExp('Source size: ' + (3 + Object.keys(LEGACY_CAPS).length) + ' files'));
   } finally {
     assert.equal(dirname(directory), resolve(tmpdir()));
     rmSync(directory, { recursive: true, force: true });

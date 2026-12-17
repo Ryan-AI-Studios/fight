@@ -27,6 +27,8 @@ For a springboard change, compare the contacts immediately before, on and after 
 
 ## Return the task
 
+Check [timing and coverage](../../../docs/development.md#test-maintenance) when changing tests. Report expensive additions and which distinct mistakes they catch. For an authorized squash merge, verify the PR head, compare the resulting tree, confirm main CI, and prune only the integrated branch. Squashing changes ancestry, so ordinary merged-branch lists may omit it. Preserve unrelated worktrees and edits.
+
 The integrator checks [merge and source rules](../../../docs/development.md#merge-and-source-checks), Windows and Linux results, the replay digest and the exact PR head. Report the actual reviewer, [PR review](../tooling/references/advice.md#pr-review) scope and any gaps. Zero human approvals are required. Keep local advice, SDKs and subscription sessions off runners.
 
 Separate the cloud task's results from GitHub Actions, even if both use Linux. Report the revision each tested. Include any repeatable failure and the corresponding skill update. If the assigned worker cannot edit skills, send the correction to the integrator to apply during the handoff.

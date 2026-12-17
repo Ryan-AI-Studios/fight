@@ -2,18 +2,49 @@
 
 For critical decisions about architecture, ports, monetization, privacy, performance, production assets or an expensive change of direction, ask Claude Code Fable and Antigravity Gemini 4 Neon Medium independently. Use the same short public-safe brief. Include measured evidence, competing choices and what would change the decision. Ask for failure modes and a falsifiable test. Never feed them credentials, private logs or restricted platform material.
 
-Check `claude auth status` locally, then `claude -p --restricted --model fable --tools "" --strict-mcp-config --no-session-persistence -- "/usage"`, `agy models` and `agy usage`. Require available included usage. Avoid API billing, top-ups, alternate paid routes and uncontrolled retry loops. If a tool is unavailable, record which perspective is missing. Keep working on independent tasks.
+## Architecture fallback
 
-Run from the checkout root with a new ignored directory per decision. Place the vetted question in brief.md inside that directory. This PowerShell example assumes the directory exists and the brief is ready.
+Check `claude auth status` locally, then `claude -p --restricted --model fable --tools "" --strict-mcp-config --no-session-persistence -- "/usage"`, `agy models` and `agy usage`. Check Fable's own window as well as session and shared capacity. Check both Gemini windows. Treat model absence, access failure, exhausted included usage or a failed consultation as unavailable. For architecture decisions substitute OpenCode **Ollama Cloud DeepSeek V4.1 Flash 1214** for the missing advisor. Preserve any successful answer.
+
+| Fable | Neon | Independent perspectives to request |
+| --- | --- | --- |
+| Available | Available | Fable and Neon |
+| Unavailable | Available | DeepSeek and Neon |
+| Available | Unavailable | Fable and DeepSeek |
+| Unavailable | Unavailable | DeepSeek once. Record the missing second opinion. |
+
+Apply the owner's no-extra-cost limit to every route. Check [Ollama usage](https://ollama.com/settings/usage) and [included credits](https://ollama.com/pricing) before sending a brief. If capacity cannot be verified, record the gap. Do not draw on paid overages or enable billing. The PR reviewer order below is separate.
+
+Run from the checkout root with a new ignored directory per decision. Place the vetted question in brief.md inside that directory. Set the three availability flags from the checks above. This PowerShell example assumes the directory exists and the brief is ready.
 
 ```powershell
 $policy = node --input-type=module -e "import {SETTINGS} from './tools/review-pr.mjs';console.log(JSON.stringify(SETTINGS))"
-Push-Location .local/advice/topic
+if ($LASTEXITCODE -ne 0 -or !$policy) { throw 'Missing review policy' }
+Push-Location .local/advice/topic -ErrorAction Stop
 try {
-    $brief = Get-Content -Raw brief.md
-    claude -p --restricted --model fable --tools "" --strict-mcp-config --output-format json -- $brief | Set-Content fable.json
-    if ($LASTEXITCODE -eq 0) { (Get-Content -Raw fable.json | ConvertFrom-Json).result | Set-Content fable.md }
-    agy --model gemini-4-neon-medium --sandbox --disable-slash-commands --settings $policy --print-timeout 90s --print $brief | Set-Content neon.md
+    $brief = Get-Content -Raw brief.md -ErrorAction Stop
+    if (!$brief -or (Test-Path opencode.jsonc)) { throw 'Use a fresh topic directory and a vetted brief' }
+    if ($fableAvailable) {
+        claude -p --restricted --model fable --tools "" --strict-mcp-config --output-format json -- $brief | Set-Content fable.json
+        if ($LASTEXITCODE -eq 0) {
+            $reply = Get-Content -Raw fable.json | ConvertFrom-Json
+            if (!$reply.is_error -and $reply.result -and ($reply.modelUsage.PSObject.Properties.Name -match '^claude-fable-')) {
+                $reply.result | Set-Content fable.md
+            }
+        }
+    }
+    if ($neonAvailable) {
+        $answer = agy --model gemini-4-neon-medium --sandbox --disable-slash-commands --settings $policy --print-timeout 90s --print $brief
+        if ($LASTEXITCODE -eq 0 -and $answer) { $answer | Set-Content neon.md }
+    }
+    if ($deepseekIncluded -and (!(Test-Path fable.md) -or !(Test-Path neon.md))) {
+        $model = 'ollama-cloud/deepseek-v4.1-flash:1214'
+        '{"permissions":[{"action":"*","resource":"*","effect":"deny"}],"policies":[{"action":"tool.use","resource":"*","effect":"deny"}]}' | Set-Content -Encoding utf8NoBOM opencode.jsonc
+        if ((opencode --standalone models) -contains $model) {
+            $answer = opencode --standalone run --model $model --archived -- $brief
+            if ($LASTEXITCODE -eq 0 -and $answer) { $answer | Set-Content deepseek.md }
+        }
+    }
 } finally { Pop-Location }
 ```
 

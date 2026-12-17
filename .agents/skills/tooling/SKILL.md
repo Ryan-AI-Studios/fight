@@ -13,7 +13,7 @@ Check the actual execution location from the task client. Linux alone cannot ide
 
 ## Route by capability
 
-Read [decision and PR reviews](references/advice.md) for Fable and Neon decisions, PR fallback through Sonnet or OpenCode DeepSeek, quota checks, safe prompts and local Markdown notes. For Meshy use the desktop app through the local Meshy skill when present. The owner prefers its subscription allowance. Do not substitute CLI or API generation. Check the [environment exercise](../../../docs/framework.md#first-environment-art-test) before spending credits.
+Use the [architecture fallback](references/advice.md#architecture-fallback) to replace unavailable Fable or Neon with OpenCode DeepSeek V4.1 Flash 1214. Keep [PR review](references/advice.md#pr-review) separate. For Meshy use the desktop app through the local Meshy skill when present. The owner prefers its subscription allowance. Do not substitute CLI or API generation. Check the [environment exercise](../../../docs/framework.md#first-environment-art-test) before spending credits.
 
 For shared status use the [WhiteBoard skill](../whiteboard/SKILL.md) on the configured laptop only. A successful read proves connectivity. Confirm writes separately when authorized. Keep board credentials out of agent assignments and CI.
 
