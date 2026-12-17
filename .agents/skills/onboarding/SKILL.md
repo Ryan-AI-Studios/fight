@@ -28,7 +28,8 @@ For parallel work, follow [parallel assignments](../../../docs/development.md#pa
 ## Route the work
 
 - Start playable work with the [match framework](../../../docs/framework.md). Keep each module responsible for one behavior. Extract unrelated concerns as soon as they appear. Follow the [source and merge checks](../../../docs/development.md#merge-and-source-checks) before adding another feature.
-- For critical decisions use [independent Fable and Neon feedback](../tooling/references/advice.md). Keep the review notes local, validate recommendations and record the conclusion. For PRs the laptop integrator runs the scoped review with automatic Neon to Sonnet fallback. See [review routing](../tooling/references/advice.md#pr-review) for the optional OpenCode backup.
+- For critical decisions use [independent Fable and Neon feedback](../tooling/references/advice.md). If either architectural advisor is unavailable, substitute OpenCode DeepSeek V4.1 Flash 1214 for that advisor. Keep notes local and validate the advice. For PRs use the [separate Neon to Sonnet review](../tooling/references/advice.md#pr-review).
+- When adding tests, compare the scenarios already covered. At each milestone, every tenth PR or a recurring slowdown, review [test timings and overlap](../../../docs/development.md#test-maintenance). Record the outcome and any deferred work. Follow [merge and branch cleanup](../../../docs/development.md#merge-and-source-checks) when integrating.
 
 Read [tooling](../tooling/SKILL.md) before setup, choosing a worker or running project commands. Check the actual execution host and tools there.
 

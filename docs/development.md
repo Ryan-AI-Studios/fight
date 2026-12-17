@@ -76,11 +76,25 @@ Keep this map short. Update affected entries when code moves. Update the relevan
 
 ## Merge and source checks
 
+For authorized integration, fetch and prune stale tracking refs. Inspect the diff, unresolved threads, actual review scope, head and base. Check that both matrix jobs and the aggregate passed for the current head. Squash using that expected head SHA. Stop on drift and review again. Verify the resulting commit on main and its CI before removing the feature branch.
+
+Fast-forward the laptop main. Verify the merged PR, the unchanged source tip and tree equality with the squash commit. Where the base changed, compare the integrated diff explicitly. Preserve unrelated edits, branches and worktrees. Delete only the reviewed remote tip with a lease. Remove its matching local branch and tracking configuration when unused. Fetch with pruning and verify the final checkout. Never use a blanket forced branch deletion.
+
 The [main ruleset](https://github.com/Ryan-AI-Studios/fight/rules/29760347) requires a PR, resolved review conversations and a passing up-to-date GitHub Actions `check`. Zero approvals are required. No bypass, deletion or force push on main. After an update verify the head SHA and rerun checks. Preserve the aggregate job name. The [workflow](../.github/workflows/verify.yml) runs the same verifier on Windows and Linux, including a reference match digest, a playable scene test and source guards. Keep the [local PR review](../.agents/skills/tooling/references/advice.md#pr-review) advisory.
 
 When a module begins mixing independent responsibilities, extract one with a narrow interface and tests before extending it. Look for unrelated state, duplicate setup or a change that keeps touching several unrelated features. Do this even below 300 lines. For example, separate action selection, contact resolution and scoring. Preserve behavior with replay and focused checks. Avoid arbitrary numbered parts and compressed statements.
 
 The [size check](../tools/check-size.mjs) scans GDScript and Node modules under game and tools. It warns at 300 lines and rejects unlisted files at 350. Three existing files have shrinking ceilings and none may exceed 450. Reduce the ceiling with each reduction and remove it below 300. Data belongs in versioned resources. Review the policy if it forces artificial splits.
+
+## Test maintenance
+
+The [verifier](../tools/verify.mjs) records phase durations and the slowest five Godot suites in each Actions job summary. Logs include every suite name, check count and elapsed time. Compare the same OS, setup mode and workload. Check Actions step durations for checkout, Node setup and runner waits separately. Keep the opt-in rollback benchmark outside routine CI.
+
+Local runs keep the last 20 successful reports in ignored `.local/test-history.json`. A warning needs five comparable runs, an increase above 50% of their median and at least one extra second for a phase or 100 ms for a suite. Investigate repeated changes. Timing noise alone cannot fail a merge.
+
+Before adding a test, identify the defect it catches. Register each suite once in [run.gd](../game/tests/run.gd) with a unique basename and top-level `static func run(` in the test root or suites directory. The runner checks missing, duplicate and empty suites. Keep distinct rollback depths, edge frames, slot symmetry, scene integration and both OS replay checks. Consolidate redundant setup and assertions covering identical inputs, state and outcomes. Prove a retained test still catches the failure.
+
+Every tenth PR, milestone or recurring warning, compare five recent green runs per OS if available. Inspect the slowest suites, repeated scenarios, flaky retries, tool startup and downloads. Record findings, decisions and evidence in the handoff. This is part of normal reviews and adds no scheduled CI job. Superseded PR runs cancel automatically. Main verification still runs after each merge.
 
 ## Review and evidence
 
