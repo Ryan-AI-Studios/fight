@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meshy Asset Studio"
+  short_description: "Make Fight game assets in the Meshy desktop app with Hands"
+  default_prompt: "Use $meshy to make or download a Fight asset in the Meshy desktop app."

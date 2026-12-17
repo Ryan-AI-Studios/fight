@@ -13,7 +13,9 @@ Check the actual execution location from the task client. Linux alone cannot ide
 
 ## Route by capability
 
-Use the [architecture fallback](references/advice.md#architecture-fallback) to replace unavailable Fable or Neon with OpenCode DeepSeek V4.1 Flash 1214. Keep [PR review](references/advice.md#pr-review) separate. For Meshy use the desktop app through the local Meshy skill when present. The owner prefers its subscription allowance. Do not substitute CLI or API generation. Check the [environment exercise](../../../docs/framework.md#first-environment-art-test) before spending credits.
+Use the [architecture fallback](references/advice.md#architecture-fallback) to replace unavailable Fable or Neon with OpenCode DeepSeek V4.1 Flash 1214. Keep [PR review](references/advice.md#pr-review) separate. For mock review files use the [targeted cleanup command](references/advice.md#cleanup-after-routing-tests).
+
+For [Meshy](../meshy/SKILL.md), use local OpenCode with Helping Hands MCP. The architecture review folder has an intentionally restrictive configuration. Start a dedicated desktop session from the project checkout. Verify `opencode mcp list` reports `hands` connected and that the assigned session can observe the app. If a specific operation is denied, check that session's permissions before troubleshooting the connection. Preserve the review policy. Use the desktop app for generation. See the [first environment exercise](../../../docs/framework.md#first-environment-art-test) for an example brief.
 
 For shared status use the [WhiteBoard skill](../whiteboard/SKILL.md) on the configured laptop only. A successful read proves connectivity. Confirm writes separately when authorized. Keep board credentials out of agent assignments and CI.
 

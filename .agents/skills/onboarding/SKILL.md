@@ -50,6 +50,8 @@ Use the [target stack](../../../docs/dependencies.md#target-stack-and-verificati
 
 ## Verify and maintain
 
+Before publishing a laptop-authored skill, inspect the staged files, including references and agent metadata. Replace personal paths with portable instructions and remove account balances, private session identifiers and raw observations. Keep local evidence under ignored `.local/`. Confirm linked files are tracked together and run the design checker in a clean checkout or on CI. A local link can pass while its untracked target is missing on GitHub.
+
 For substantial changes, define the player-visible outcome and what would prove it in the existing task before editing. Follow the [review and evidence guidance](../../../docs/development.md#review-and-evidence). Keep implementation, independent review and human playtesting separate.
 
 At the end of a session that changed project state, the integrator refreshes [current state](references/current-state.md). Replace stale text with the date, milestone, **one** next action starting with an Active or Planned ID, verified evidence with its tested revision, blockers and unverified work. If both queues are empty, write `**Next action.** None.` and explain what would reopen work. Keep the release obligations link. Use Git and Archived for history. Keep this short enough to scan and avoid copying the task tables.
@@ -65,4 +67,5 @@ Keep lengthy procedures in focused references and link them here with a reason t
 | onboarding | Start or resume the project and maintain these conventions. |
 | [tooling](../tooling/SKILL.md) | Check laptop, cloud, service and hardware capabilities. |
 | [whiteboard](../whiteboard/SKILL.md) | Check shared Fight status, retrieve decisions and verify authorized reports. |
+| [meshy](../meshy/SKILL.md) | Delegate Meshy desktop work to local OpenCode. Check Helping Hands MCP and task-scoped permissions first. |
 | [fight-handoff](../fight-handoff/SKILL.md) | Divide, verify or integrate portable work and dependency reviews. |

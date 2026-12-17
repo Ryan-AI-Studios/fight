@@ -14,6 +14,7 @@ Run from the repository root. Read AGENTS.md and docs/development.md. For depend
 - Check available task tools and CLI help before dispatch. An interactive remote session may be unavailable from a noninteractive terminal. If no remote is usable, run local checks, split off independent work locally and report the limitation. A queue entry alone cannot establish that a task ran.
 - State one player-visible outcome, files in scope, inputs, expected result and an acceptance check. Include the base revision when available.
 - Send portable logic, test data, docs and automation to a cloud checkout. Keep workstation-only skills, credentials, paid generation, controllers, signing and restricted SDKs local. Never require the laptop's absolute paths in shared code.
+- For [Meshy assets](../meshy/SKILL.md), send a public-safe brief to the laptop integrator. Specify the reference, asset name, visual goal, authorized operations and spend, staging destination and test. Assign one OpenCode session to the desktop. Return the asset identifier, measured counts, Godot checks and limitations. Keep account details, observation sidecars and unpublished files on the laptop.
 - Split overlapping scene or binary changes into ordered steps with a single integrator. Independent tests can run alongside design work using a shared fixture.
 - Prefer maintained free and open-source dependencies with commercial redistribution rights. Record exact license, version, platform coverage, a compatibility test and any paid or restricted exception.
 
@@ -21,7 +22,7 @@ Run from the repository root. Read AGENTS.md and docs/development.md. For depend
 
 Compare the worker's `git rev-parse HEAD` with the requested SHA before running project checks. Seeing the branch via `git ls-remote` only proves remote visibility. A passing test on another commit belongs to that commit alone. A read-only worker can review source or run design checks on files it already has. Check the [tooling recovery notes](../tooling/SKILL.md#cloud-failures) before retrying a missing revision, blocked write or setup failure.
 
-Use Node 26. Run `node tools/verify.mjs --setup` on a fresh Linux or Windows x64 checkout with the official archives accessible, then `node tools/verify.mjs` for repeat runs. For design-only tasks `node tools/check-design.mjs` does not need the editor. See docs/development.md for Codex Cloud, Antigravity, Claude Code and local OpenCode. Use the same tests across workers. GitHub Actions checks Linux separately.
+Use Node 26. Run `node tools/verify.mjs --setup` on a fresh Linux or Windows x64 checkout with the official archives accessible, then `node tools/verify.mjs` for repeat runs. For design-only tasks `node tools/check-design.mjs` does not need the editor. See docs/development.md for Codex Cloud, Antigravity, Claude Code and local OpenCode. Use the same tests across workers. GitHub Actions verifies Windows and Linux independently and requires both results.
 
 For a springboard change, compare the contacts immediately before, on and after the slam. Confirm that a tied contact preserves the current arrow and awards no reversal. A successful reversal that launches Gus out credits Ruckus.
 
