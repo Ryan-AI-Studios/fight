@@ -1,0 +1,59 @@
+{
+  "id": "boingo",
+  "revision": 4,
+  "status": "prototype",
+  "air_jumps": 1,
+  "relative_to_ruckus_percent": {
+    "run_speed": 100,
+    "horizontal_air_speed": 110,
+    "ordinary_launch_distance_target": 110
+  },
+  "pad_duration_ticks": 360,
+  "pad_rider_cooldown_ticks": 30,
+  "pad_width_percent": 200,
+  "pad_height_percent": 200,
+  "recovery_height_percent": 320,
+  "recovery_invincible": false,
+  "flipper_flop_takes_damage": true,
+  "air_rebounds": 1,
+  "ricochets_per_cannonball": 1,
+  "flipper_flop_strikes": 1,
+  "enhancements": {
+    "cost_segments": 1,
+    "super_trampoline_width_percent": 150,
+    "super_trampoline_height_percent": 125,
+    "pinball_wizard_ricochets": 2,
+    "pinball_wizard_steering_degrees": 15,
+    "party_balloon_distance_percent": 125,
+    "party_balloon_max_delay_ticks": 12,
+    "extra_fluffy_strikes": 2,
+    "extra_fluffy_launch_percent": 120
+  },
+  "damage_percent": {
+    "Happy Claps": 5,
+    "Honk Honk": 7,
+    "Balancing Act": 6,
+    "Banana Peel": 4,
+    "Rubber Band": 5,
+    "Belly Bump": 9,
+    "Beach Ball": 5,
+    "Pancake Express": 11,
+    "Bouncy Business": 0,
+    "Human Cannonball": 9,
+    "Inflate-A-Seal": 0,
+    "Flipper Flop": 8,
+    "Pop Goes the Seal": [8, 15],
+    "Super Honk": [11, 19],
+    "Jackpot": [10, 17],
+    "Flipper Snatcher": [8, 15],
+    "The Big Bounce": 26
+  },
+  "late_meteor_damage_percent": 5,
+  "ultimate_windup_ticks": 48,
+  "castle": {
+    "damaging_bounces": 2,
+    "bounce_damage": 3,
+    "finisher_damage": 20
+  },
+  "ledge_clip_slots": [16]
+}

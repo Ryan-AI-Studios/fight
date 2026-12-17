@@ -1,0 +1,50 @@
+{
+  "id": "madame_strings",
+  "revision": 1,
+  "status": "prototype",
+  "air_jumps": 2,
+  "passive": "Two to Tango",
+  "puppet": {
+    "send_ticks": 8,
+    "return_ticks": 12,
+    "reach_milliwidths": 2500,
+    "pair_gap_ticks": 6,
+    "clip_frame": 19,
+    "clip_damage": 5,
+    "clip_miss_ticks": 30,
+    "double_take": [
+      4,
+      6
+    ]
+  },
+  "enhancements": [
+    "Front-Row Seats",
+    "Reel Them In",
+    "Flying Solo",
+    "Knot Again"
+  ],
+  "moves": [
+    {"slot": 1, "name": "Wooden Welcome", "damage": 7},
+    {"slot": 2, "name": "Double Take", "damage": 10},
+    {"slot": 3, "name": "High Wire", "damage": 8},
+    {"slot": 4, "name": "Floorboards", "damage": 9},
+    {"slot": 5, "name": "Flying Lesson", "damage": 8},
+    {"slot": 6, "name": "String Theory", "damage": 11},
+    {"slot": 7, "name": "Pinocopter", "damage": 9},
+    {"slot": 8, "name": "Curtain Drop", "damage": 10},
+    {"slot": 9, "name": "Take Your Places", "damage": 6},
+    {"slot": 10, "name": "Tug of War", "damage": 7},
+    {"slot": 11, "name": "Upward Pull", "damage": 5},
+    {"slot": 12, "name": "Cut the Strings", "damage": 0},
+    {"slot": 13, "name": "Opening Night", "damage": [9,18]},
+    {"slot": 14, "name": "Crossed Wires", "damage": [10,20]},
+    {"slot": 15, "name": "Hands to the Rafters", "damage": [9,19]},
+    {"slot": 16, "name": "Trap Door", "damage": [9,17]},
+    {"slot": 17, "name": "Front Row", "damage": 9},
+    {"slot": 18, "name": "Backstage", "damage": 10},
+    {"slot": 19, "name": "Top Billing", "damage": 8},
+    {"slot": 20, "name": "Pit Orchestra", "damage": 11},
+    {"slot": 21, "name": "Late Entrance", "damage": 9},
+    {"slot": 22, "name": "The Grand Finale", "damage": 32}
+  ]
+}

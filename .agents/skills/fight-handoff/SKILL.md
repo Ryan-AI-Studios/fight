@@ -10,6 +10,8 @@ Run from the repository root. Read AGENTS.md and docs/development.md. For depend
 ## Before assigning work
 
 - Check the current branch, revision and working tree. If there is no baseline commit or remote, describe the work as local preparation. A cloud task needs access to the relevant files.
+- Check the selected origin branch and all required inputs with `node tools/check-handoff.mjs main AGENTS.md tools game data docs .agents/skills`. Substitute the actual branch and narrow paths for a smaller job. A mismatch means the worker would be missing changes. A match still needs confirmation of the worker's checkout SHA. See [remote checks](../../../docs/development.md#check-the-remote-before-delegating).
+- Check available task tools and CLI help before dispatch. An interactive remote session may be unavailable from a noninteractive terminal. If no remote is usable, run local checks, split off independent work locally and report the limitation. A queue entry alone cannot establish that a task ran.
 - State one player-visible outcome, files in scope, inputs, expected result and an acceptance check. Include the base revision when available.
 - Send portable logic, test data, docs and automation to a cloud checkout. Keep workstation-only skills, credentials, paid generation, controllers, signing and restricted SDKs local. Never require the laptop's absolute paths in shared code.
 - Split overlapping scene or binary changes into ordered steps with a single integrator. Independent tests can run alongside design work using a shared fixture.

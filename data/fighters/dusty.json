@@ -1,0 +1,77 @@
+{
+  "id": "dusty",
+  "revision": 5,
+  "status": "prototype",
+  "air_jumps": 2,
+  "relative_to_ruckus_percent": {
+    "weight": 82,
+    "run_speed": 135,
+    "acceleration": 160,
+    "air_steering": 110,
+    "jump_height": 95
+  },
+  "damage_percent": {
+    "Boot Camp": 8,
+    "High Noon": 9,
+    "Hat Trick": 7,
+    "Brush Off": 5,
+    "Thornado": 8,
+    "Flying Cowboy": 10,
+    "Spur of the Moment": 6,
+    "Boots First": 13,
+    "Dust Devil": 8,
+    "Stunt Double": 12,
+    "Emergency Ejection": 0,
+    "Take Two": 14,
+    "Dust to Dust": [10, 19],
+    "Into the Sunset": [12, 23],
+    "Boot Hill": [11, 21],
+    "Stampede": [10, 18],
+    "Saddle Up": 8,
+    "Back in the Saddle": 10,
+    "High Horse": 7,
+    "Face Plant": 6,
+    "Rolling Thunder": [9, 12],
+    "The Greatest Stunt Never Credited": 30
+  },
+  "hit_damage": {
+    "Boot Camp": [2, 2, 4],
+    "Thornado": [2, 2, 2, 2],
+    "Spur of the Moment": [2, 2, 2]
+  },
+  "roll_height_percent": 60,
+  "reversal_speed_percent": 75,
+  "pull_reach_width_percent": 150,
+  "ejection_height_percent": 300,
+  "counter_ticks": 8,
+  "counter_miss_ticks": 28,
+  "dash_sprint_ticks": 30,
+  "dash_full_miss_ticks": 24,
+  "ultimate": {
+    "warning_ticks": 60,
+    "facades": 3,
+    "interval_ticks": 30,
+    "facade_damage": 4,
+    "shockwave_damage": 18
+  },
+  "playtest": {
+    "shockwave_delay_ticks": 30
+  },
+  "vault_reach_width_percent": 200,
+  "vault_miss_ticks": 30,
+  "spur_kicks": 3,
+  "enhancements": {
+    "cost_segments": 1,
+    "pull_reach_percent": 140,
+    "vault_reach_width_percent": 275,
+    "adjustment_width_percent": 50,
+    "ejection_height_percent": 130,
+    "extra_counter_ticks": 2,
+    "counter_knockback_percent": 115
+  },
+  "boots_first": {
+    "bounce_height_percent": 100,
+    "burial_ticks": 30,
+    "shield_recovery_ticks": 20
+  }
+}

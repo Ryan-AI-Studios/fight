@@ -1,0 +1,50 @@
+---
+name: onboarding
+description: Orients agents starting or resuming The Greatest Showdown game, updating project conventions, or deciding which work belongs in a cloud checkout or on the laptop. Use for this fight repository only.
+---
+
+# The Greatest Showdown
+
+## Resume from the checkout
+
+1. Read `AGENTS.md`, then run `git status --short --branch` and `git rev-parse HEAD` at the root. Preserve work in progress. A clean remote checkout can differ substantially from this laptop.
+2. Read `docs/design-brief.md`, `GLOSSARY.md` and the relevant decisions in `docs/adr/`. Use `docs/game-plan.md` for controls, match rules, roster and production milestones. Follow its links to the detailed designs. Look at `game/project.godot` before promising a playable scene.
+3. Continue the current task without asking the owner to endorse routine recommendations. Use the brief to choose reversible defaults. Label new numbers and uncertain mechanics as playtest proposals. Keep explicit owner decisions distinct. Escalate genuine conflicts, consequential choices the owner must make and missing authorization.
+4. Explain changes through what a player sees, hears or can do. When the owner asks for a design interview, use the linked interview workflow in `AGENTS.md`.
+
+## Track the work
+
+Read [Active](references/Active.md), [Planned](references/Planned.md) and [Deferred](references/Deferred.md) in full before planning. Search [Archived](references/Archived.md) for prior results and reasons before reopening a task. Use the lists for coordination and link to the detailed design for scope.
+
+1. Check every deferred trigger against the upcoming work. Fold related work into the plan when it fits, preserving its ID and acceptance check. Leave the rest deferred with a concrete reason to revisit.
+2. Give each outcome a stable ID such as PLAY-004. Add one table row to Planned with a testable outcome. Move that row to Active when someone starts. Include the owner, scope and next check. Check for overlapping work before claiming files.
+3. Move verified work from Active to Archived with evidence. If the entire item slips, move it to Deferred with its reason and trigger. For a partial result, archive only what passed and give each postponed part its own linked ID in Deferred. Resume deferred work through Planned or directly in Active if starting now.
+4. Keep each ID in exactly one table at a time. Move rows in the same change as the work. When several agents share a task, one integrator updates the tables using their results. Empty tables need only their headings. The design checker validates the lists.
+
+## Route the work
+
+Read [tooling](../tooling/SKILL.md) before setup, choosing a worker or running project commands. Check the actual execution host and tools there.
+
+- For portable assignments, cloud availability checks, or returns, read [fight-handoff](../fight-handoff/SKILL.md) and `docs/development.md` in full. Prefer Codex Cloud for independent work with an accessible base. If a remote cannot see the files, give it a self-contained test case when possible. Continue locally if no suitable worker is available.
+- Use the least costly capable subagent when useful and authorized. Try Luna for bounded writing, fixture audits and straightforward edits. Consider Terra for visual review and Sol for intertwined implementation and tests. Choose from the actual available models. Give each worker exclusive files, one outcome and a check. The integrator reviews the combined changes.
+- Record where each task ran and what evidence came back. A local subagent, an automated workflow and a remote coding session are different. Keep the owner's OpenCode configuration intact.
+- Reserve real controller, display, latency, sound and private platform checks for the laptop. Keep credentials, signing, restricted SDKs and paid asset jobs out of shared checkouts. Check `docs/dependencies.md` before adopting software.
+
+## Keep design and code together
+
+- Check `docs/fighters/README.md` before changing a move. Follow the fighter's guide and corresponding data and tests. Preserve the shared 22 inputs and check move names across the cast. Clearly identify design-only content.
+- Authoritative play uses 60 ticks per second and XY contacts. Keep camera, audio and animation outside the simulation. For changes to play, compare a clean replay with corrections four through seven ticks late. Include a controller exercise.
+- Make each rollback case prove a different prediction before comparing the corrected replay. Change the input on a tick when the move reads it. Rewind from the snapshot just before that tick and replay exactly the requested depth. In GDScript tests invoke the supplied callable with `check.call(...)` and declare explicit types for values read from dictionaries. The runner can print a partial count after a script error. Trust the full verifier's exit status.
+- Update the glossary when a term settles. Use a decision record for a durable choice with a consequential trade-off. Avoid duplicating balance tables here.
+
+## Verify and maintain
+
+Run `node tools/verify.mjs --setup` for the first Windows or Linux x64 setup using Node 26. Repeat with `node tools/verify.mjs`. For a design-only checkout without Godot, use `node tools/check-design.mjs`. Report the checks actually run, their scope and any hardware gaps.
+
+Update this skill in the same change whenever a reusable workflow, owner preference, setup command, tool requirement or recurring fix changes. Correct obsolete instructions where they live. Keep lengthy procedures in focused references and link them here with a reason to open them. Keep the skill map below current. Recheck links and commands from the repository root.
+
+| Local skill | When to read it |
+| --- | --- |
+| onboarding | Start or resume the project and maintain these conventions. |
+| [tooling](../tooling/SKILL.md) | Check laptop, cloud, service and hardware capabilities. |
+| [fight-handoff](../fight-handoff/SKILL.md) | Divide, verify or integrate portable work and dependency reviews. |

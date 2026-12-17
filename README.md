@@ -14,6 +14,10 @@ The [first playable matchup](docs/game-plan.md#first-playable-matchup) pairs [Ru
 
 ## Development
 
+Follow the [current work](.agents/skills/onboarding/references/Active.md), [upcoming work](.agents/skills/onboarding/references/Planned.md), [deferred items](.agents/skills/onboarding/references/Deferred.md) and [completed work](.agents/skills/onboarding/references/Archived.md). The [tooling guide](.agents/skills/tooling/SKILL.md) explains what to run in the cloud and on the laptop.
+
+Start with the [repository onboarding skill](.agents/skills/onboarding/SKILL.md). The [roster](docs/game-plan.md#meet-the-performers) has written plans for 17 fighters. The newest playtest proposals cover [Madame Strings](docs/fighters/madame-strings.md), [Madame Shatter](docs/fighters/madame-shatter.md) and [Professor Ribbit](docs/fighters/professor-ribbit.md).
+
 The approved [simulation architecture](docs/adr/0005-separate-simulation-from-presentation.md) keeps the 60 Hz gameplay clock independent of rendering. The commands below are for authorized project development.
 
 Use the [cloud and laptop workflow](docs/development.md) and [dependency register](docs/dependencies.md). Run `node tools/verify.mjs --setup` once on Windows or Linux x64 with Node 26, then `node tools/verify.mjs`. OpenCode users can run `/fight-check`. GitHub Actions runs the same tests on main and pull requests.

@@ -1,0 +1,48 @@
+{
+  "id": "professor_ribbit",
+  "revision": 1,
+  "status": "prototype",
+  "air_jumps": 1,
+  "passive": "The Stepper",
+  "stepper": {
+    "build_ticks": 18,
+    "enhanced_build_ticks": 12,
+    "lifetime_ticks": 120,
+    "cooldown_ticks": 180,
+    "failure_ticks": 10,
+    "width_milliwidths": 1500,
+    "rise_milliheights": 800,
+    "hits": 1,
+    "enhanced_hits": 2
+  },
+  "enhancements": [
+    "Peer-Reviewed Parasol",
+    "Long-Distance Hypothesis",
+    "Revised Trajectory",
+    "Reinforced for Testing"
+  ],
+  "moves": [
+    {"slot": 1, "name": "Goggles Check", "damage": 5},
+    {"slot": 2, "name": "Spring Heel", "damage": 7},
+    {"slot": 3, "name": "Hair-Brained Idea", "damage": 6},
+    {"slot": 4, "name": "Pocket Calipers", "damage": 7},
+    {"slot": 5, "name": "Four-Point Survey", "damage": 6},
+    {"slot": 6, "name": "Propeller Toes", "damage": 7},
+    {"slot": 7, "name": "Beaker Pop", "damage": 6},
+    {"slot": 8, "name": "Data Drop", "damage": 8},
+    {"slot": 9, "name": "Unreliable Umbrella", "damage": 5},
+    {"slot": 10, "name": "Tongue Tether", "damage": 6},
+    {"slot": 11, "name": "Rocket Equation", "damage": 7},
+    {"slot": 12, "name": "Assemble Step", "damage": 0},
+    {"slot": 13, "name": "Hypothesis Hammer", "damage": [10,18]},
+    {"slot": 14, "name": "Variable Spring", "damage": [9,17]},
+    {"slot": 15, "name": "Ceiling?", "damage": [8,15]},
+    {"slot": 16, "name": "Field Notes", "damage": [7,13]},
+    {"slot": 17, "name": "Sample Collection", "damage": 8},
+    {"slot": 18, "name": "Peer Review", "damage": 9},
+    {"slot": 19, "name": "High-Level Results", "damage": 8},
+    {"slot": 20, "name": "Controlled Landing", "damage": 7},
+    {"slot": 21, "name": "Runaway Prototype", "damage": 8},
+    {"slot": 22, "name": "Peer-Reviewed Catastrophe", "damage": 28}
+  ]
+}

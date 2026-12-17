@@ -1,0 +1,59 @@
+{
+  "id": "maestro_peck",
+  "revision": 5,
+  "status": "prototype",
+  "air_jumps": 1,
+  "relative_to_ruckus_percent": {
+    "run_speed": 100,
+    "horizontal_air_speed": 95,
+    "weight": 100
+  },
+  "damage_percent": {
+    "One, Two, Three!": 6,
+    "Wrong Note": 7,
+    "High C": 7,
+    "Tap Dance": 6,
+    "Whirling Dervish": 6,
+    "Brass Knuckles": 9,
+    "Cymbal Crash": 8,
+    "Beak Dive": 12,
+    "Drumroll": 10,
+    "Marching Orders": 10,
+    "Crescendo": 5,
+    "Metronome": 3,
+    "Fortissimo": [9, 16],
+    "Off Key": [12, 20],
+    "Grand Finale": [11, 19],
+    "Bass Drop": [9, 17],
+    "Symphony of Destruction": 27
+  },
+  "late_meteor_damage_percent": 6,
+  "extended_drumroll_damage": 14,
+  "extended_recovery_ticks": 8,
+  "recovery_height_percent": 300,
+  "encore_finisher_damage": 4,
+  "encore_delay_ticks": 24,
+  "encore_damage_percent": 50,
+  "encore_knockback_percent": 40,
+  "encore_finisher_slots": [1, 4],
+  "metronome_pulses": 3,
+  "metronome_interval_ticks": 30,
+  "marker_cooldown_ticks": 60,
+  "enhancements": {
+    "cost_segments": 1,
+    "military_precision_musicians": 2,
+    "military_precision_extra_reach_percent_each_side": 50,
+    "flight_height_percent": 125,
+    "double_time_interval_ticks": 18,
+    "double_time_damage": 2,
+    "double_time_pulses": 5
+  },
+  "playtest": {
+    "drumroll_spacing_ticks": 4,
+    "thunderous_applause_spacing_ticks": 3
+  },
+  "ultimate_windup_ticks": 48,
+  "symphony_waves": 3,
+  "wave_damage": 3,
+  "gong_damage": 18
+}

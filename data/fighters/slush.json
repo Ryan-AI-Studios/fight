@@ -1,0 +1,80 @@
+{
+  "id": "slush",
+  "revision": 5,
+  "status": "prototype",
+  "air_jumps": 2,
+  "relative_to_ruckus_percent": {
+    "weight": 95,
+    "run_speed": 125,
+    "skating_speed": 155,
+    "acceleration": 110,
+    "air_steering": 85,
+    "jump_height": 95
+  },
+  "damage_percent": {
+    "Free Samples": 7,
+    "Cold Shoulder": 9,
+    "Double Scoop": 8,
+    "Ice Scraper": 5,
+    "Rainbow Sprinkles": 6,
+    "Wipeout": 8,
+    "Ice Pop": 6,
+    "Snowplow": 12,
+    "Brain Freeze": 6,
+    "Sundae Driver": 10,
+    "Soda Fountain": 0,
+    "Ice Rink": 6,
+    "Snowball Effect": [10, 18],
+    "Banana Split": [12, 22],
+    "Cherry on Top": [11, 20],
+    "Cold Front": [10, 19],
+    "Takeaway Order": 9,
+    "Slippery Customer": 10,
+    "Root Beer Float": 8,
+    "Rocky Road": 6,
+    "Sugar Rush": 10,
+    "The Great Brain Freeze": 28
+  },
+  "sprinkle_hits": 3,
+  "sprinkle_damage": 2,
+  "ice_braking_percent": 50,
+  "skating_ticks": 45,
+  "trail_ticks": 240,
+  "rink_ticks": 360,
+  "rink_width_percent": 400,
+  "shockwave_reach_percent_each_side": 150,
+  "mist_reach_width_percent": 200,
+  "sundae_driver": {
+    "travel_width_percent": 250,
+    "miss_ticks": 24,
+    "ice_travel_width_percent": 350,
+    "ice_knockback_percent": 120,
+    "ice_miss_ticks": 32
+  },
+  "fountain_height_percent": 300,
+  "recovery_invincible": false,
+  "brain_freeze": {
+    "movement_speed_percent": 75,
+    "slow_ticks": 90,
+    "immunity_ticks": 120
+  },
+  "ultimate_windup_ticks": 60,
+  "scoop_waves": 3,
+  "wave_interval_ticks": 30,
+  "wave_damage": 4,
+  "avalanche_damage": 16,
+  "enhancements": {
+    "cost_segments": 1,
+    "mist_reach_percent": 150,
+    "mist_width_percent": 130,
+    "second_kick_damage_percent": 50,
+    "fountain_height_percent": 135,
+    "rink_width_percent": 150,
+    "rink_ticks": 480,
+    "shockwave_damage": 8,
+    "shockwave_reach_percent_each_side": 200
+  },
+  "playtest": {
+    "avalanche_delay_ticks": 30
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "The Greatest Showdown onboarding"
+  short_description: "Resume game work and route tasks across cloud and laptop"
+  default_prompt: "Use $onboarding to resume The Greatest Showdown from this checkout."

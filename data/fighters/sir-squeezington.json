@@ -1,0 +1,60 @@
+{
+  "id": "sir_squeezington",
+  "revision": 3,
+  "status": "prototype",
+  "air_jumps": 1,
+  "charge_capacity": 1,
+  "charged_move_slot": 10,
+  "relative_to_granite_gus_percent": {
+    "run_speed": 110,
+    "weight": 95
+  },
+  "horizontal_takeoff_retention_percent": 85,
+  "damage_percent": {
+    "Pardon Me": 7,
+    "Stiff Upper Lip": 9,
+    "Tusk, Tusk": 9,
+    "Mind the China": 6,
+    "Full Bellows": 7,
+    "The Flying Gentleman": 12,
+    "Tipping Point": 9,
+    "Bottoms Up": 14,
+    "Concertina Crunch": 10,
+    "The Royal Belly Flop": 12,
+    "Hot Air Heir": 0,
+    "Afternoon Tea": 0,
+    "Full Steam Ahead": [11, 20],
+    "The Upper Crust": [14, 24],
+    "Raising the Bar": [13, 22],
+    "Earth-Shattering Indigestion": [11, 20],
+    "After You": 10,
+    "The Butler Did It": 12,
+    "Champagne Pop": 9,
+    "Biscuit Dunk": 7,
+    "The Royal Philharmonic": 29
+  },
+  "suction_width_percent": 200,
+  "flop": {
+    "travel_width_percent": 250,
+    "charged_travel_width_percent": 350,
+    "charged_knockback_percent": 125,
+    "armor_ticks": 6,
+    "miss_recovery_ticks": 36
+  },
+  "recovery_height_percent": 320,
+  "recovery_invincible": false,
+  "tea_ticks": 60,
+  "enhancements": {
+    "cost_segments": 1,
+    "suction_range_percent": 140,
+    "flop_steering_width_percent": 50,
+    "wave_extra_width_percent_each_side": 100,
+    "wave_damage": 6,
+    "recovery_height_percent": 125,
+    "tea_duration_percent": 60
+  },
+  "ultimate_windup_ticks": 54,
+  "chord_hits": 3,
+  "chord_damage": 3,
+  "finisher_damage": 20
+}

@@ -6,16 +6,27 @@ Use the repository's [fight-handoff skill](../.agents/skills/fight-handoff/SKILL
 
 ## Shared setup
 
+Read the [tooling skill](../.agents/skills/tooling/SKILL.md) and run `node tools/inspect-tools.mjs` in each checkout. Report the actual revision and tools. A worker missing this command may have started from an older branch. Compare it with the assignment's revision before changing setup.
+
 The public repository is [Ryan-AI-Studios/fight](https://github.com/Ryan-AI-Studios/fight). The laptop checkout is C:/dev/fight. Every worker should start from a named revision. Use one branch per change. The project contains design documents, art, arena data and headless Godot tests. The editor lives outside version control. The test project has no playable main scene yet.
 
 Use Node 26 LTS on Windows or Linux x64 with curl and either tar.exe (Windows) or unzip (Linux). From the repository root, run `node tools/verify.mjs --setup`. It checks the design, verifies the official Godot 4.8 archive against the pinned hash, installs the editor under .local and runs the headless tests. Run `node tools/verify.mjs` to repeat without downloading. A clean worker needs setup again if the ignored folder is missing.
 
 ## Codex Cloud first
 
+If the environment is already published, select it for a fresh task. Check the checkout revision and tool inventory first. In the CLI, `codex exec --cloud` can start a cloud task when supported. The optional `--env` argument takes an environment ID. Verify the actual execution location and tools in the result. Follow the setup steps below only when a reusable environment is needed.
+
 1. In [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments), choose **Work in → Cloud → Select environment → Create environment**. Select Ryan-AI-Studios/fight. Name the environment **Fight**. Keep publishing the environment separate from sharing access with others.
 2. Ask setup to use Linux x64, Node 26, curl and unzip. Use `node tools/verify.mjs --setup` as the installation command from the checkout root. Allow the official GitHub release download and redirect hosts during setup. No npm install, custom tokens, personal skills or local paths are needed.
-3. Confirm the setup report shows the pinned Godot version, design checks and zero springboard failures. Review the environment settings and publish. Start a fresh task to confirm the editor is present. Use the rehearsal below. The GitHub workflow verifies the Linux commands independently of Codex Cloud.
+3. Confirm the setup report shows the pinned Godot version, design checks and zero simulation failures. Review the environment settings and publish. Start a fresh task to confirm the editor is present. Use the rehearsal below. The GitHub workflow verifies the Linux commands independently of Codex Cloud.
 4. Use a pull request for shared changes. A task cannot see unsaved desktop edits. Keep one owner per shared scene, project setting or binary asset. Review and test the integrated result before merging.
+
+## Check the remote before delegating
+
+Run `node tools/check-handoff.mjs main AGENTS.md tools game data docs .agents/skills` from the root. Substitute the intended origin branch and include every path the assignment needs. The check reads the remote branch tip and compares it with the local files, including untracked inputs. It publishes nothing. Exit 0 means the named inputs match, 1 means missing or different files, and 2 means the comparison could not run. If the tip is missing locally, fetch the branch and check again. Have the cloud worker report its actual revision before trusting results.
+
+If the base differs, work on a matching subset or use a self-contained problem with no private data. Check which cloud connections are actually available. Use the lowest capable worker for each bounded assignment, review the result and rerun the combined tests locally. Keep billing and account settings unchanged. Report whether a cloud job actually completed.
+
 ## Other workers
 
 - **OpenCode on the laptop.** In PowerShell run `Set-Location C:/dev/fight`, then `opencode`. Use `/fight-check` for a local verification report. The project uses [OpenCode's AGENTS.md support](https://opencode.ai/docs/instructions/) and a [custom command](https://opencode.ai/docs/commands/). Keep existing local model and permission choices. The project does not override providers or credentials.
@@ -35,6 +46,10 @@ Use Node 26 LTS on Windows or Linux x64 with curl and either tar.exe (Windows) o
 | Shipping | Release checklist, notice inventory, changelog draft, build scripts without secrets | Restricted SDKs, authorized hardware, signing, storefront accounts, certification and publishing. |
 
 ## Tasks ready to assign
+
+**Independent combat review.** No checkout required. In an eight-slot match, player 3 starts a concert. The first three pulses hit everyone. In one prediction the finale hits all opponents. Correct that prediction four through seven ticks later when slot 7 escapes. Give the two target masks, the achievement result in each case and the difference if slot 7 is an ally who takes friendly fire. Check that only a confirmed finale can play the award line.
+
+**Roster integration.** On a matching revision, test the puppet hit on the same tick as the glove, a broken platform on Shatter's arrival frame, and two simultaneous overlapping steps in both player orders. Limit changes to the relevant simulation and test pair per worker. Return any divergent tick and a minimal reproduction. Keep controller and camera review on the laptop.
 
 **First cloud rehearsal.** “Read AGENTS.md and docs/development.md. Run node tools/verify.mjs. Report the revision, editor version and results. Explain why shove starts on frames 22 and 23 give different outcomes. Change no tracked files.”
 

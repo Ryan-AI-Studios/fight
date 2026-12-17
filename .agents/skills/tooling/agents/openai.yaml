@@ -1,0 +1,4 @@
+interface:
+  display_name: "The Greatest Showdown tooling"
+  short_description: "Check local tools and cloud readiness for game work"
+  default_prompt: "Use $tooling to check the tools available for this task."

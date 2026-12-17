@@ -44,4 +44,10 @@ if (!existsSync(godot)) throw Error('Run node tools/verify.mjs --setup first.');
 const installed = run(godot, ['--version'], {stdio: 'pipe', encoding: 'utf8'}).trim();
 if (!/^4\.8\.stable\.official\./.test(installed)) throw Error('Unexpected engine: ' + installed);
 console.log('Godot', installed);
-run(godot, ['--headless', '--path', 'game', '--log-file', join(folder, 'tests.log'), '--script', 'res://tests/run.gd'], {timeout: 30000});
+const testLog = join(folder, 'tests.log');
+run(godot, ['--headless', '--path', 'game', '--log-file', testLog, '--script', 'res://tests/run.gd'], {timeout: 30000});
+// Godot may leave a failing test function early and still exit successfully.
+const log = readFileSync(testLog, 'utf8');
+if (/^(?:SCRIPT )?ERROR:/m.test(log) || !/^Simulation checks: [1-9]\d*, failures: 0$/m.test(log)) {
+  throw Error('Headless tests did not finish cleanly. Check ' + testLog);
+}
