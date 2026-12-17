@@ -5,6 +5,7 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync } from 'node
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { report } from './test-report.mjs';
+import { cleanFixtures } from './clean-fixtures.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const run = (bin, args, options = {}) =>
@@ -79,3 +80,7 @@ if (process.argv.includes('--benchmark')) {
   finish('Benchmark');
 }
 report(join(root, '.local'), phases, log);
+if (!process.env.CI) {
+  try { cleanFixtures({ cutoff: Date.now() - 86_400_000 }); }
+  catch (error) { console.warn('Local fixture cleanup skipped:', error.message); }
+}
