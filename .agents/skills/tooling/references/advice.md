@@ -50,6 +50,12 @@ try {
 
 Check exit status, expected model, quota errors and substantive replies separately. Keep the brief and both answers in ignored Markdown files. For a material disagreement, send a concise anonymized counterargument and new evidence back in a numbered follow-up, preserving prior answers. Avoid resuming the latest unrelated CLI session. Verify suggestions yourself. Record the chosen trade-off, rejected advice and next experiment in the relevant project decision or handoff. Raw transcripts stay local.
 
+## Cleanup after routing tests
+
+Use `node tools/clean-fixtures.mjs --dry-run` to preview leftover mock directories and omit the flag to remove them. Local verification also clears matching leftovers older than 24 hours after a successful run. CI skips this housekeeping. The [cleaner](../../../../tools/clean-fixtures.mjs) only considers `.local/advice/fixture-<32 lowercase hex digits>` and `routing-<32 lowercase hex digits>` with the known mock layout and contents. Unknown files, actual review text and links leave the directory untouched. Keep real briefs and responses in named decision folders.
+
+Broad PowerShell cleanup was blocked on this laptop. Use the scoped command after mock tests. If a fixture remains, inspect its contents and update the [safety test](../../../../tools/tests/clean-fixtures.test.mjs) alongside any intentional mock format change.
+
 ## PR review
 
 The laptop integrator starts with Gemini 4 Neon Medium. A fresh five-hour window can coexist with zero weekly capacity. When `agy usage` reports 0% remaining for either limit, the wrapper automatically checks [headless Claude Code Sonnet](../../../../tools/review-sonnet.mjs) before sending the diff. It uses a Claude subscription login, checks `/usage`, and skips at 95% used or above for the session, all-model week or a reported Sonnet week. This buffer is a project precaution. Never enable extra usage. Fable's separate allowance does not govern Sonnet. Run in restricted mode without tools, MCP or session persistence. Do not retry on another service after submitting a prompt. If usage output changes, verify the format using redacted fixtures before changing the parser.
