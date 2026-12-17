@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "id": "backstage_sprint",
+  "revision": 1,
+  "status": "prototype",
+  "ticks_per_second": 60,
+  "units_per_ruckus": 100,
+  "length": "sprint",
+  "combat": "mischief",
+  "seed": 241,
+  "spawn_x": [100, 240, 380, 520, 660, 800, 940, 1080],
+  "spawn_y": 0,
+  "route": ["loading_dock", "fly_loft", "curtain_bridge"],
+  "sections": {
+    "loading_dock": {
+      "exit": [2000, 0],
+      "checkpoint": [1200, 0],
+      "platforms": [{"from": [0, 0], "to": [2000, 0]}],
+      "hazards": [{"kind": "pendulum", "pivot": [1650, 400], "length": 350, "period_ticks": 180}]
+    },
+    "fly_loft": {
+      "exit": [1700, 0],
+      "checkpoint": [200, 0],
+      "platforms": [
+        {"from": [0, 0], "to": [550, 0]},
+        {"from": [650, 0], "to": [1050, 0], "path_offsets": [[0, 0], [0, 100]], "period_ticks": 150},
+        {"from": [1150, 0], "to": [1700, 0]}
+      ]
+    },
+    "curtain_bridge": {
+      "exit": [1900, 0],
+      "checkpoint": [200, 0],
+      "platforms": [
+        {"from": [0, 0], "to": [500, 0]},
+        {"from": [500, 0], "to": [1400, 0], "break_after_ticks": 90, "restore_after_ticks": 180},
+        {"from": [1400, 0], "to": [1900, 0]}
+      ],
+      "finish": [1750, 0]
+    }
+  }
+}

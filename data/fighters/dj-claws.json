@@ -1,0 +1,206 @@
+{
+  "id": "dj_claws",
+  "revision": 8,
+  "status": "prototype",
+  "air_jumps": 1,
+  "relative_to_ruckus_percent": {
+    "weight": 112,
+    "run_speed": 125,
+    "acceleration": 135,
+    "air_steering": 90,
+    "jump_height": 85
+  },
+  "grab": {
+    "reach_percent": 125,
+    "first_frame": 8,
+    "active_ticks": 3,
+    "miss_ticks": 21
+  },
+  "speaker": {
+    "range_milliwidths": 3000,
+    "pull_milliwidths": 1500,
+    "cooldown_ticks": 120
+  },
+  "dash_rules": {
+    "distance_milliwidths": 3000,
+    "travel_ticks": 18,
+    "cancel_first": 6,
+    "cancel_last": 16,
+    "brake_ticks": 20
+  },
+  "recovery": {
+    "width_milliwidths": 4000,
+    "rise_milliheights": 2500
+  },
+  "passive": "Turn the Tables",
+  "beat_knockback_percent": 120,
+  "bpm": 120,
+  "beat_ticks": 30,
+  "tolerance_ticks": 2,
+  "hold_ticks": 72,
+  "normals": [
+    "Double Click",
+    "Crossfade",
+    "Pitch Shift",
+    "Ankle Biter",
+    "Record Scratch",
+    "Claw Machine",
+    "Bass Boost",
+    "Needle Drop"
+  ],
+  "double_click_snaps": 3,
+  "specials": [
+    "Subwoofer",
+    "Side Hustle",
+    "Turntable Tornado",
+    "Scratch That!"
+  ],
+  "enhancements": {
+    "cost_segments": 1,
+    "speaker_range_percent": 140,
+    "pull_strength_percent": 130,
+    "dash_distance_percent": 135,
+    "dash_reversals": 1,
+    "recovery_height_percent": 135,
+    "recovery_width_percent": 125,
+    "counter_active_ticks": 8,
+    "counter_damage": 13,
+    "counter_knockback_percent": 125
+  },
+  "charged": [
+    "Breakbeat",
+    "Double Platinum",
+    "Crowd Surfer",
+    "Shell Shock"
+  ],
+  "throws": [
+    "Eject Button",
+    "B-Side",
+    "Chart Topper",
+    "Heavy Rotation"
+  ],
+  "dash": "Skip Track",
+  "ultimate": {
+    "name": "The Vinyl Countdown",
+    "warning_ticks": 60,
+    "blasts": 3,
+    "blast_damage": 5,
+    "finisher_damage": 15,
+    "trial_gap_ticks": 15,
+    "achievement": "Sold Out!"
+  },
+  "ledge_clip": {
+    "move": "Fishing for Fans",
+    "input": "Down + LB",
+    "miss_ticks": 36,
+    "damage": 7
+  },
+  "struggle": {
+    "struggle_step_ticks": 6,
+    "base_steps": 6,
+    "damage_per_extra_step": 25,
+    "max_steps": 12,
+    "regrab_delay_ticks": 30
+  },
+  "counter": {
+    "name": "Scratch That!",
+    "slot": 12,
+    "active_ticks": 5,
+    "miss_ticks": 30,
+    "damage": 10,
+    "knockback_percent": 110,
+    "cap": {
+      "fighter": "ruckus",
+      "slot": 14,
+      "move": "Loading Dock",
+      "charge_percent": 100
+    }
+  },
+  "damage": {
+    "normals": [
+      [
+        2,
+        2,
+        2,
+        4
+      ],
+      [
+        9
+      ],
+      [
+        8
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        11
+      ],
+      [
+        9
+      ],
+      [
+        13
+      ]
+    ],
+    "tornado": [
+      2,
+      2,
+      2
+    ],
+    "hurricane_finisher": 5,
+    "charged": [
+      {
+        "min": [
+          2,
+          2,
+          6
+        ],
+        "max": [
+          2,
+          2,
+          14
+        ]
+      },
+      {
+        "min": [
+          14
+        ],
+        "max": [
+          24
+        ]
+      },
+      {
+        "min": [
+          12
+        ],
+        "max": [
+          21
+        ]
+      },
+      {
+        "min": [
+          10
+        ],
+        "max": [
+          19
+        ]
+      }
+    ],
+    "throws": [
+      12,
+      11,
+      11,
+      7
+    ],
+    "dash": 9
+  },
+  "pincer_horizontal_percent": 125
+}

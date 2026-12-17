@@ -1,0 +1,61 @@
+{
+  "id": "fender",
+  "revision": 5,
+  "status": "prototype",
+  "air_jumps": 1,
+  "relative_to_granite_gus_percent": {
+    "weight": 92,
+    "run_speed_by_level": [90, 110, 130, 150],
+    "air_steering": 70
+  },
+  "damage_percent": {
+    "Fender Bender": 8,
+    "Blind Spot": 10,
+    "Speed Bump": 9,
+    "Low Rider": 6,
+    "Spare Tire": 7,
+    "Head-On Collision": 13,
+    "Pop the Hood": 8,
+    "Crash Landing": 15,
+    "Full Throttle": 12,
+    "Emergency Takeoff": 0,
+    "Handbrake Turn": 9,
+    "Overdrive": [11, 20],
+    "Total Write-Off": [15, 25],
+    "Ejection Seat": [13, 22],
+    "Donut Disaster": [12, 21],
+    "Express Delivery": 11,
+    "Reverse Gear": 12,
+    "Air Freight": 9,
+    "Pothole": 7,
+    "Hit and Run": 11,
+    "The Fender Grand Prix": 30
+  },
+  "redline_levels": 3,
+  "redline_knockback_slots": [2, 6, 10, 21],
+  "redline_knockback_bonus_percent": [0, 5, 10, 15],
+  "crash_landing_miss_ticks": 36,
+  "charge_width_percent_by_level": [200, 250, 300, 350],
+  "charge_miss_ticks": 36,
+  "recovery_height_percent": 300,
+  "recovery_invincible": false,
+  "ultimate_windup_ticks": 60,
+  "grand_prix_passes": 3,
+  "grand_prix_damage": [5, 7, 18],
+  "enhancements": {
+    "cost_segments": 1,
+    "rev_multiplier": 2,
+    "charge_distance_percent": 130,
+    "charge_knockback_bonus_percent": 15,
+    "charge_miss_ticks": 48,
+    "recovery_height_percent": 130,
+    "drift_strike_width_percent": 140,
+    "drift_retained_percent": 90
+  },
+  "momentum": {
+    "points_per_level": 30,
+    "run_points_per_tick": 1,
+    "rev_points_per_tick": 2,
+    "handbrake_retained_percent": 50
+  }
+}

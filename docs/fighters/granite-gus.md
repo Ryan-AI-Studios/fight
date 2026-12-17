@@ -10,7 +10,9 @@
 
 His passive slightly reduces the knockback of small hits while he's planted. He takes full damage. Airborne hits, grabs, throws and powerful strikes work normally.
 
-**Approved starting value.** Use 90% of the usual launch speed for a move marked “small” when both boots are planted on a supporting surface at contact. Count standing, walking, crouching and grounded windups. Exclude dashing, sliding, takeoff, hanging and falling. Sample the state before applying the hit. The strike still interrupts him and gives its usual hitstun. Bedrock never gives armor or prevents a ring-out. Show a short scrape at his heels and two low stone clicks. If the first hit lifts him, the next airborne hit has full effect.
+**Approved starting value.** Use 90% of the usual launch speed for a move marked “small” when both boots are planted on a supporting surface at contact. Count standing, walking, crouching and grounded windups. Exclude dashing, sliding, takeoff, hanging and falling. Sample the state before applying the hit. With Bedrock alone, the strike still interrupts him and gives its usual hitstun. Bedrock never gives armor or prevents a ring-out. Show a short scrape at his heels and two low stone clicks. If the first hit lifts him, the next airborne hit has full effect.
+
+**Ground Slam playtest.** Try [partial armor](../game-plan.md#invincibility-and-armor) during the final part of the windup. Compare an early Glove Check, the same hit during armor and a powerful charged hit. Check that a shove aimed at the board can still reverse the slam. Test repeated weak hits against the cumulative limit, then try a grab and a designated armor breaker. Tune the protected frames, single-hit threshold and total damage limit.
 
 ## 22 moves
 

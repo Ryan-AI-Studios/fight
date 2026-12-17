@@ -9,6 +9,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const run = (bin, args, options = {}) =>
   execFileSync(bin, args, {cwd: root, stdio: 'inherit', timeout: 180000, ...options});
 run(process.execPath, ['tools/check-design.mjs']);
+run(process.execPath, ['tools/check-size.mjs']);
+run(process.execPath, ['--test', 'tools/tests/*.test.mjs']);
 
 const targets = {
   'win32-x64': ['win64.exe', 'a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001'],
@@ -44,4 +46,18 @@ if (!existsSync(godot)) throw Error('Run node tools/verify.mjs --setup first.');
 const installed = run(godot, ['--version'], {stdio: 'pipe', encoding: 'utf8'}).trim();
 if (!/^4\.8\.stable\.official\./.test(installed)) throw Error('Unexpected engine: ' + installed);
 console.log('Godot', installed);
-run(godot, ['--headless', '--path', 'game', '--log-file', join(folder, 'tests.log'), '--script', 'res://tests/run.gd'], {timeout: 30000});
+const testLog = join(folder, 'tests.log');
+run(godot, ['--headless', '--path', 'game', '--log-file', testLog, '--script', 'res://tests/run.gd'], {timeout: 30000});
+// Godot may leave a failing test function early and still exit successfully.
+const log = readFileSync(testLog, 'utf8');
+if (/^(?:SCRIPT )?ERROR:/m.test(log) || !/^Simulation checks: [1-9]\d*, failures: 0$/m.test(log)) {
+  throw Error('Headless tests did not finish cleanly. Check ' + testLog);
+}
+function runScene(script, success) {
+  const path = join(folder, script + '.log');
+  run(godot, ['--headless', '--path', 'game', '--log-file', path, '--script', 'res://tests/' + script + '.gd'], {timeout: 60000});
+  const output = readFileSync(path, 'utf8');
+  if (/^(?:SCRIPT )?ERROR:/m.test(output) || !output.includes(success)) throw Error('Inspect ' + path);
+}
+runScene('scene_smoke', 'Playable scene checks: PASS');
+if (process.argv.includes('--benchmark')) runScene('benchmark', 'Clean fingerprints + confirmed events matched');

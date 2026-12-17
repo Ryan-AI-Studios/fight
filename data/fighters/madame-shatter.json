@@ -1,0 +1,46 @@
+{
+  "id": "madame_shatter",
+  "revision": 1,
+  "status": "prototype",
+  "air_jumps": 2,
+  "passive": "Gilt Edge",
+  "mark": {
+    "duration_ticks": 360,
+    "range_widths": 4,
+    "enhanced_range_widths": 6,
+    "arrival_frame": 7,
+    "lash_frame": 12,
+    "lockout_ticks": 45,
+    "fizzle_ticks": 30
+  },
+  "enhancements": [
+    "Cabinet of Mirrors",
+    "Now You Don't",
+    "High Hat",
+    "Quick Change"
+  ],
+  "moves": [
+    {"slot": 1, "name": "Porcelain Taps", "damage": 6},
+    {"slot": 2, "name": "Grand Reveal", "damage": 10},
+    {"slot": 3, "name": "Tip the China", "damage": 8},
+    {"slot": 4, "name": "Sweep the Stage", "damage": 7},
+    {"slot": 5, "name": "Shard Carousel", "damage": 8},
+    {"slot": 6, "name": "Rabbit Out", "damage": 10},
+    {"slot": 7, "name": "Floating Teacup", "damage": 7},
+    {"slot": 8, "name": "Drop the Act", "damage": 12},
+    {"slot": 9, "name": "Empty Cabinet", "damage": 0},
+    {"slot": 10, "name": "The Disappearing Act", "damage": 8},
+    {"slot": 11, "name": "Hat and Hare", "damage": 0},
+    {"slot": 12, "name": "Set the Mark", "damage": 0},
+    {"slot": 13, "name": "Shatterproof", "damage": [10,18]},
+    {"slot": 14, "name": "Saw Her in Half", "damage": [12,22]},
+    {"slot": 15, "name": "The Big Finish", "damage": [10,20]},
+    {"slot": 16, "name": "Broken Pieces", "damage": [9,17]},
+    {"slot": 17, "name": "Trapdoor Escape", "damage": 8},
+    {"slot": 18, "name": "Wrong Twin", "damage": 9},
+    {"slot": 19, "name": "Floating Audience", "damage": 8},
+    {"slot": 20, "name": "Pick a Card", "damage": 7},
+    {"slot": 21, "name": "Silk Escape", "damage": 9},
+    {"slot": 22, "name": "Now You See Everything", "damage": 30}
+  ]
+}

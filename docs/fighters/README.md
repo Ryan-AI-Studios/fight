@@ -1,6 +1,6 @@
 # Ruckus versus Granite Gus
 
-[The Greatest Showdown](../../README.md) · [Controls](../game-plan.md#controls) · [Match rules](../game-plan.md#match-presets-and-scoring) · [First matchup](../game-plan.md#first-playable-matchup)
+[The Greatest Showdown](../../README.md) · [Full cast](../game-plan.md#candidate-roster) · [Controls](../game-plan.md#controls) · [Match rules](../game-plan.md#match-presets-and-scoring) · [First matchup](../game-plan.md#first-playable-matchup)
 
 Pick **[Ruckus](ruckus.md)** to get close, change sides, and turn the springboard against its operator. Pick **[Granite Gus](granite-gus.md)** to stand your ground, read a landing, and send someone through the roof.
 
@@ -25,8 +25,9 @@ Pick **[Ruckus](ruckus.md)** to get close, change sides, and turn the springboar
 
 - **Tap or charge.** Begin the pose immediately. On frame 4, commit to the normal if X has been released, or continue charging if it is still held. Right-stick flicks always give a normal. Each charge row lists earliest and latest contact from the initial press. Queue a very early release for the earliest contact. Between the endpoints increase damage and launch strength together, then release automatically at the maximum. Show the limit with a pose and a chime. All charge time is interruptible.
 - **Dash and air.** A dash attack takes priority while dashing. Stop the dash to start a charge. In the air, holding X gives one aerial. Landing during an aerial normal's active or recovery frames ends the attack and takes 10 frames to settle, subject to Ruckus's passive. Landing during its windup cancels the attack. Keep the remaining recovery of specials on landing, except where a move describes a landing impact.
-- **Grab.** Try a short reach with 7 / 2 / 17 for Ruckus and 9 / 3 / 21 for Gus. A grab beats shield. A dodge can make it miss. On a catch, take direction for up to 20 frames, then default to forward. A throw's timing starts at selection. The single active frame releases the captive. The throw affects only that fighter. A third party interrupting before release frees the captive. No combo escape during the throw.
-- **Recovery.** Both start with one ground jump and one air jump. Up + B spends the recovery special once, including enhanced versions. A ledge grab restores that special. Landing on solid ground restores all movement options. Keep aerial dodges, fast falls, wall jumps and ordinary jumps available under the shared movement rules. Neither kit has an onstage ledge clip. Both have a downward meteor in row 08.
+- **Grab.** Try a short reach with 7 / 2 / 17 for Ruckus and 9 / 3 / 21 for Gus. A grab beats shield and armor. Invincibility makes it miss. Give the defender a short [grab break window](../game-plan.md#invincibility-and-armor) even if the attacker chooses a direction immediately. On a catch, take direction for up to 20 frames, then default to forward. A throw's timing starts at selection. The single active frame releases the captive. The throw affects only that fighter. A third party interrupting before release frees the captive. No combo escape during the throw.
+- **Recovery.** Both start with one ground jump, one air jump, one air dodge and one aerial parry attempt. Up + B spends the recovery special once, including enhanced versions. A ledge grab restores that special while spent jumps, air dodges and parry attempts stay spent. Landing on solid ground restores all movement options. Keep aerial dodges, fast falls, wall jumps and ordinary jumps available under the shared movement rules. Neither kit has an onstage ledge clip. Both have a downward meteor in row 08.
+- **Parry exercise.** Have Gus [parry](../game-plan.md#directional-parries) Ruckus's Glove Check and answer with Tap Test. Try a return parry on frame 6 or 7, then repeat on frame 5 to miss. Check the frame advantage, remaining dodge fatigue, 15% shield restoration and Showmanship. Repeat with their positions reversed.
 - **Visual clarity.** Place attack and vulnerable areas on the X/Y plane. Animate hands and tails in depth without moving those areas in Z. Match the first active frame to a readable contact pose. Try 3 frames of impact pause for small hits, 5 for ordinary strikes and 8 for finishers. Freeze only the participants. Keep warnings, player symbols and the board arrow visible with effects reduced.
 
 ## Spending Showmanship
@@ -35,10 +36,11 @@ Pick **[Ruckus](ruckus.md)** to get close, change sides, and turn the springboar
 | --- | --- | --- |
 | Enhanced special | RB + direction + B | Spend 1 at the start. Neutral uses no direction. Each variant replaces its base action once. Less than one segment falls back to the base move. |
 | Attack cancel | RB + A | Spend 2 to leave recovery after a direct normal hit and keep momentum. Try once per combo. A miss, shield, throw or prop launch gives no cancel. |
+| Last Laugh | RB + LT or RB + RT during a finishing launch | Spend 2 within six ticks of a predicted ring-out. Keep 40% of outward momentum. Preserve spent jumps and recovery specials. See [mode limits](../game-plan.md#last-laugh). |
 | Combo escape | RB + LT or RT | Spend 3 once per combo, outside throws and before a finishing launch. |
 | Ultimate | RB + X + B | Require all 4 and solid footing. An interruption during windup costs 2. On activation spend 4 even if everyone escapes. Keep the entire match live. |
 
-Resolve the ultimate command first. A disabled ultimate or failed full command spends nothing. Keep enhanced specials, cancels and escapes available in Ranked. A ring-out retains half the remaining meter. See [Showmanship](../game-plan.md#showmanship) for the shared rules.
+Resolve the ultimate command first. A disabled ultimate or failed full command spends nothing. Keep enhanced specials, cancels and escapes available in Ranked. A ring-out retains half the remaining meter. See [Showmanship](../game-plan.md#showmanship) for the shared rules. Offer separate bindings for Last Laugh and combo escape. Test that pressing the shared command at the transition to a finishing launch spends meter only once.
 
 **Taunts.** Give all four directions the same 48-frame commitment. The player who caused the knockdown must start nearby, finish uninterrupted and respect the [repeat limits](../game-plan.md#knockdown-taunts-and-counterplay). The rival can get up normally. The reward is meter only. Chalk, gestures and prop jokes have no hitboxes.
 
@@ -57,7 +59,7 @@ Resolve the ultimate command first. A disabled ultimate or failed full command s
 
 **Board behavior.** Use the board's painted center as the shove target. When a glove touches that target, use the shove to flip it instead of also hitting Gus. One shove flips once. When the slam hits the board, launch only the riders on the marked end. A missed board target leaves an ordinary shove. Try a short reset until the board levels out. Keep the arrow visible on both ends with matching animation and sound cues.
 
-Store the reversing player's slot with that launch. If a different fighter lands a new launching hit before the ring-out, try transferring credit. Clear pending reversal credit when Gus lands safely or grabs a ledge. The wider rules for delayed prop knockouts are open. Test a repeated simulation step online for duplicate score, meter, announcement or launch events.
+Store the reversing player's slot with the launch. If another opponent hits Gus and a hazard then sends him out, use the [five-second knockout credit rule](../game-plan.md#knockout-credit). A successful recovery clears pending credit. Test a repeated simulation step online for duplicate score, meter, announcement or launch events.
 
 ## First playtest
 

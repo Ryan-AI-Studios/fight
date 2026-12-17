@@ -1,0 +1,87 @@
+{
+  "id": "swoop",
+  "revision": 5,
+  "status": "prototype",
+  "air_jumps": 3,
+  "relative_to_ruckus_percent": {
+    "weight": 72,
+    "run_speed": 85,
+    "acceleration": 90,
+    "air_steering": 150,
+    "jump_height": 110
+  },
+  "damage_percent": {
+    "Pecking Order": 6,
+    "Wingtip": 7,
+    "Grand Jeté": 6,
+    "Ribbon Trip": 4,
+    "Pinwheel": 8,
+    "Leading Edge": 11,
+    "Loop the Loop": 9,
+    "Plummeting Perfection": 14,
+    "Gust of Applause": 5,
+    "Ribbon Run": 10,
+    "Updraft": 0,
+    "Air Brake": 9,
+    "Gale Force": [9, 17],
+    "Final Approach": [11, 21],
+    "Sky Ballet": [10, 20],
+    "Ribbon Dance": [9, 18],
+    "Pass the Baton": 7,
+    "Return Flight": 9,
+    "Skyward Bound": 6,
+    "Perfect Landing": 7,
+    "Running Start": 8,
+    "The Perfect Ten": 30
+  },
+  "hit_damage": {
+    "Pecking Order": [1, 1, 4],
+    "Pinwheel": [2, 2, 2, 2]
+  },
+  "wingtip_knockback_percent": 125,
+  "meteor_ticks": 4,
+  "gust_reach_width_percent": 200,
+  "gust_air_push_percent": 135,
+  "ribbon_angle_degrees": 15,
+  "ribbon_miss_ticks": 26,
+  "updraft_height_percent": 250,
+  "updraft_ticks": 90,
+  "air_brake_ticks": 8,
+  "dash_miss_ticks": 20,
+  "flap_height_percent": [80, 60, 40],
+  "pecks_before_slap": 2,
+  "embedded_ticks": 30,
+  "ribbon_run_width_percent": 300,
+  "ultimate_hoops": 3,
+  "ultimate": {
+    "warning_ticks": 60,
+    "interval_ticks": 30,
+    "trail_ticks": 20,
+    "trail_damage": 4,
+    "spiral_damage": 18
+  },
+  "enhancements": {
+    "cost_segments": 1,
+    "gust_reach_percent": 140,
+    "gust_push_percent": 125,
+    "ribbon_run_width_percent": 400,
+    "updraft_height_percent": 130,
+    "updraft_width_percent": 140,
+    "updraft_ticks": 150,
+    "stop_max_ticks": 24,
+    "stop_damage": 13
+  },
+  "playtest": {
+    "flick_window_ticks": 3,
+    "flick_start_percent": 25,
+    "flick_end_percent": 80,
+    "spiral_delay_ticks": 30
+  },
+  "glide": {
+    "ticks": 120,
+    "fall_speed_percent": 40,
+    "steering_percent": 130,
+    "bank_speed_percent": 80,
+    "bank_lift_height_percent": 25
+  }
+}

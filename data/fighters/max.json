@@ -1,0 +1,64 @@
+{
+  "id": "max",
+  "revision": 2,
+  "status": "prototype",
+  "air_jumps": 2,
+  "spotlight_duration_ticks": 300,
+  "relative_to_ruckus_percent": {
+    "run_speed": 95,
+    "horizontal_air_speed": 90,
+    "ordinary_launch_distance_target": 95
+  },
+  "recovery": {
+    "height_in_ruckus_heights": 3,
+    "invincible": false,
+    "vip_height_bonus_percent": 20,
+    "vip_limited_steering": true
+  },
+  "photo_range_in_ruckus_widths": 3,
+  "damage_percent": {
+    "Mic Check": 6,
+    "Walking Stick": 8,
+    "Hats Off": 7,
+    "Curtain Trip": 5,
+    "Standing Ovation": 6,
+    "Front Row Seats": 10,
+    "High Note": 7,
+    "Drop the Mic": 12,
+    "Spotlight": 0,
+    "Take a Bow": 10,
+    "Grand Entrance": 0,
+    "Autograph Please": 4,
+    "Sound Check": [
+      10,
+      17
+    ],
+    "You're Fired!": [
+      13,
+      22
+    ],
+    "Sky-High Ratings": [
+      12,
+      20
+    ],
+    "Clear the Stage": [
+      10,
+      18
+    ],
+    "Admit One": 8,
+    "Backstage Pass": 11,
+    "Special Guest": 7,
+    "Bad Review": 6,
+    "The Greatest Show on Earth": 28
+  },
+  "late_meteor_damage_percent": 6,
+  "enhanced_bow_total_damage_percent": 13,
+  "ultimate_windup_ticks": 52,
+  "playtest_targets": {
+    "opponent": "ruckus",
+    "near_edge_pre_hit_percent": {
+      "You're Fired!": 100,
+      "Backstage Pass": 130
+    }
+  }
+}

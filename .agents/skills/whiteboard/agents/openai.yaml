@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fight WhiteBoard"
+  short_description: "Check Fight work and owner decisions on WhiteBoard"
+  default_prompt: "Use $whiteboard to check the shared Fight board for decisions."

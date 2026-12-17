@@ -18,7 +18,7 @@ The center of the deck is (0, 0). Right and up are positive. A standing Ruckus i
 | Blast zones | X ±1575, top +1000, bottom −625. | Test separately from the camera. Zooming out never changes who survives. |
 | Opening marks | Add pairs at X ±265, ±430, ±595 and ±760, all on the deck. | Start near the middle for a duel. Mirror the first unpaired mark on alternate rounds for odd player counts. |
 
-For teams, spread allies so a single opening hit cannot catch a whole team. Check for overlap with the widest fighter. On respawn choose a safe solid mark far from opponents, outside warnings and clear of the board. If none are safe, hold the returning fighter on a temporary high entry pad until one is clear. Test for a stalled return before settling a maximum wait.
+For teams, spread allies so a single opening hit cannot catch a whole team. Check for overlap with the widest fighter. On respawn, start the steerable platform above a solid mark away from opponents, warnings and the board when possible. Allow an early drop and release the fighter automatically at three seconds. Test a crowded return with the bag swinging and both ledges broken. Follow the [versus respawn rules](../game-plan.md#respawning-in-versus-play).
 
 | Layout | Terrain and rules | First test |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Give the raised end a bright arrow, a stripe pattern and a mechanical click. Use
 3. **Launch.** Read the arrow at the start of the impact tick. A slam takes priority over same-tick changes. Send riders on the marked end sideways, each once, with the board damage from [Ground Slam](../fighters/granite-gus.md). A grounded pivot occupant is safe. A jump clears the effect. A shield blocks an ordinary strike. Try requiring riders to leave the moving board to avoid its launch.
 4. **Reset.** Compress for 45 ticks with the arrow folded away. During that time no flip or second prop launch can occur. A new slam on the inactive surface behaves like an ordinary deck hit. Restore the previous active side and click once.
 
-**Scoring example.** Gus starts on the left. Ruckus's shove on frame 22 connects on 29 and points the board left. Gus's slam on 30 sends Gus out. Ruckus gets +1 and Gus −1 in a timed match. A shove started on 23 connects on 30, so the old arrow wins. See [timing examples](../fighters/README.md#springboard-reversal). If several fighters land a new launching hit after the reversal, the final credit rule still needs a decision.
+**Scoring example.** Gus starts on the left. Ruckus's shove on frame 22 connects on 29 and points the board left. Gus's slam on 30 sends Gus out. Ruckus gets +1 and Gus −1 in a timed match. A shove started on 23 connects on 30, so the old arrow wins. See [timing examples](../fighters/README.md#springboard-reversal). If another fighter hits Gus before the bag knocks him out, apply the [five-second credit rule](../game-plan.md#knockout-credit) to the new hit.
 
 ## Party events
 
