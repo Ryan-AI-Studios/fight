@@ -6,7 +6,9 @@ Ruckus is a disgruntled raccoon stagehand who accidentally becomes the biggest a
 
 The Steam launch target is 17 playable fighters including Max, eight arenas with three layouts each, ranked 1v1, and casual matchmaking. Private online lobbies let up to eight friends play across any mix of households, including four people on each of two PCs. Xbox follows Steam. Cross-play and cross-progression are long-term goals. The Epic Games Store, PlayStation, and Nintendo platforms are possible later releases.
 
-The project has a design baseline and headless Godot tests. The first playable scene is still ahead. Start with the [design brief](docs/design-brief.md), [full-game plan](docs/game-plan.md), and [glossary](GLOSSARY.md). The [decision records](docs/adr/) explain the major design commitments.
+**Play the prototype on Windows.** With Node 26 installed, double-click [Play.cmd](Play.cmd). Two local players can try Ruckus and Granite Gus with three actions each. See [controls and the springboard challenge](docs/framework.md). Online play and the full roster are planned.
+
+Start with the [design brief](docs/design-brief.md), [full-game plan](docs/game-plan.md), and [glossary](GLOSSARY.md). The [decision records](docs/adr/) explain the major design commitments.
 
 The approved character references are [Ruckus · The Rigger](art/concepts/ruckus/a-rigger.png), [Granite Gus · Living Mountain](art/concepts/granite-gus/b-mountain.png), and [Max · The Ringmaster](art/concepts/max/a-ringmaster.png). [The Showman](art/concepts/max/README.md) inspires the costume earned by beating [Max's three boss phases](docs/game-plan.md#the-finale-against-max).
 

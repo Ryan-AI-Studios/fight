@@ -13,6 +13,8 @@ Check the actual execution location from the task client. Linux alone cannot ide
 
 ## Route by capability
 
+Read [decision and PR reviews](references/advice.md) for Fable and Neon, including quota checks, safe prompts and local Markdown notes. For Meshy use the desktop app through the local Meshy skill when present. The owner prefers its subscription allowance. Do not substitute CLI or API generation. Check the [environment exercise](../../../docs/framework.md#first-environment-art-test) before spending credits.
+
 For shared status use the [WhiteBoard skill](../whiteboard/SKILL.md) on the configured laptop only. A successful read proves connectivity. Confirm writes separately when authorized. Keep board credentials out of agent assignments and CI.
 
 | Where | What to use | What to verify |

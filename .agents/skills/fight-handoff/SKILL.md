@@ -27,6 +27,8 @@ For a springboard change, compare the contacts immediately before, on and after 
 
 ## Return the task
 
+The integrator checks [merge and source rules](../../../docs/development.md#merge-and-source-checks), Windows and Linux results, the replay digest and the exact PR head. Report the [Neon review](../tooling/references/advice.md#pr-review) scope and any gaps. Zero human approvals are required. Keep local advice, SDKs and subscription sessions off runners.
+
 Separate the cloud task's results from GitHub Actions, even if both use Linux. Report the revision each tested. Include any repeatable failure and the corresponding skill update. If the assigned worker cannot edit skills, send the correction to the integrator to apply during the handoff.
 
 Report the revision, files changed, checks and their outcomes. Call out anything unverified and give one short exercise in plain language for the owner to play on the laptop. Keep branch publication, account connections and paid actions within the owner's authorization.

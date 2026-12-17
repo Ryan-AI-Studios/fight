@@ -1,0 +1,115 @@
+extends RefCounted
+const Session = preload("res://simulation/match_session.gd")
+const Move = preload("res://simulation/training_movement.gd")
+
+static func run(check: Callable) -> void:
+	var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/training.json"))
+	_reversal(config, check)
+	_riders(config, check)
+	_play(config, check)
+	_rollback(config, check)
+
+static func _setup(config: Dictionary, slots := 2):
+	var game := Session.new(config, slots)
+	game.state.fighters[0].x = 130
+	game.state.fighters[0].facing = -1
+	game.state.fighters[1].x = -110
+	game.state.fighters[1].facing = 1
+	return game
+
+static func _reversal(config: Dictionary, check: Callable) -> void:
+	for start in [12, 22, 23, 24]:
+		var game = _setup(config)
+		for tick in range(1, 31):
+			game.step([Move.SPECIAL if tick == start else 0, Move.SPECIAL if tick == 1 else 0])
+		var reversed: bool = start < 23
+		var launched := int(reversed)
+		var fighters: Array = game.state.fighters
+		check.call(game.state.board.arrow == (-1 if reversed else 1), "shove start %d arrow" % start)
+		check.call(fighters[launched].damage == 15 and fighters[1 - launched].damage == 0, "one launch per slam")
+		check.call(fighters[launched].last_hit == 1 - launched, "board attributes knockout")
+		check.call(game.state.board.reset == 45, "slam starts 45 full ticks of reset")
+		for i in range(45):
+			game.step([0, 0])
+		check.call(game.state.board.reset == 0, "ready after 45 ticks")
+		var events: Array = game.confirm_through(75)
+		check.call(events.filter(func(e): return e.kind == "ready").size() == 1, "exactly one ready cue")
+
+static func _riders(config: Dictionary, check: Callable) -> void:
+	var game = _setup(config, 8)
+	var lineup := [25, -100, 26, 180, 181, 100, -26, 0]
+	for i in range(8):
+		game.state.fighters[i].x = lineup[i]
+	for tick in range(1, 31):
+		game.step([0, Move.SPECIAL if tick == 1 else 0, 0, 0, 0, Move.JUMP if tick == 30 else 0, 0, 0])
+	for i in range(8):
+		check.call(game.state.fighters[i].damage == (15 if i in [2, 3] else 0), "rider boundaries %d" % i)
+	var empty = _setup(config)
+	empty.state.fighters[0].x = 0
+	for tick in range(30):
+		empty.step([0, Move.SPECIAL if tick == 0 else 0])
+	check.call(empty.state.fighters[0].damage == 0 and empty.state.board.reset == 45, "empty end protects pivot")
+	empty.step([Move.SPECIAL, 0])
+	for tick in range(7):
+		empty.step([0, 0])
+	check.call(empty.state.board.arrow == 1, "shove cannot flip a resetting board")
+
+static func _play(config: Dictionary, check: Callable) -> void:
+	var game := Session.new(config, 2)
+	for tick in range(17):
+		game.step([Move.RIGHT, Move.LEFT])
+	for tick in range(6):
+		game.step([Move.JAB if tick == 0 else 0, 0])
+	check.call(game.state.fighters[1].damage == 3, "jab contacts once over two active ticks")
+	game.step([Move.JUMP, 0])
+	var air := Session.new(config, 2)
+	air.step([Move.JUMP, 0])
+	air.step([Move.JUMP, 0])
+	air.step([Move.JUMP, 0])
+	check.call(air.state.fighters[0].jumps == 0 and air.state.fighters[0].vy == 29, "one air jump")
+	air.step([Move.RECOVER, 0])
+	check.call(air.state.fighters[0].recovered and air.state.fighters[0].vy == 38, "recovery lifts")
+	var fall := Session.new(config, 2)
+	for stock in range(3):
+		while fall.state.winner == -1 and fall.state.fighters[0].stocks == 3 - stock and fall.state.tick < 400:
+			fall.step([Move.LEFT, 0])
+		check.call(fall.state.fighters[0].stocks == 2 - stock, "fall costs exactly one life")
+	check.call(fall.state.winner == 1, "last survivor wins")
+	var tie := Session.new(config, 2)
+	for f in tie.state.fighters:
+		f.stocks = 1
+		f.y = -626
+	tie.step([0, 0])
+	check.call(tie.state.winner == -2, "simultaneous final falls draw")
+
+static func _rollback(config: Dictionary, check: Callable) -> void:
+	for depth in range(4, 8):
+		var clean = _setup(config, 8)
+		var late = _setup(config, 8)
+		for session in [clean, late]:
+			session.state.fighters[7].x = -175
+			session.state.fighters[1].damage = 100
+			session.state.fighters[1].stocks = 1
+		for tick in range(1, 30 + depth):
+			var row := [Move.SPECIAL if tick == 22 else 0, Move.SPECIAL if tick == 1 else 0, 0, 0, 0, 0, 0, 0]
+			clean.step(row)
+			# The extra rider escapes the predicted launch, then takes it on replay.
+			row[7] = Move.JUMP if tick == 30 else 0
+			late.step(row)
+		check.call(clean.fingerprint() != late.fingerprint(), "late prediction diverges")
+		check.call(late.state.fighters[7].damage == 0 and clean.state.fighters[7].damage == 15, "late jump changes riders")
+		check.call(late.correct(30, 7, 0), "restore %d ticks" % depth)
+		check.call(clean.fingerprint() == late.fingerprint(), "corrected hash matches")
+		for tick in range(45):
+			var none := [0, 0, 0, 0, 0, 0, 0, 0]
+			clean.step(none)
+			late.step(none)
+		var confirmed: Array = late.confirm_through(late.state.tick)
+		check.call(confirmed == clean.confirm_through(clean.state.tick), "same confirmed effects")
+		if depth == 7:
+			var digest := JSON.stringify([clean.fingerprint(), confirmed], "", true).sha256_text()
+			print("Eight-slot reversal replay ", digest)
+			check.call(digest == "83e45a1edf724a8ae58086dc568119d173fe3a7590e8f006ee6fd5a08bcb338d", "golden state and event digest")
+		check.call(confirmed.filter(func(e): return e.kind == "out" and e.credit == 0).size() == 1, "reversed KO credited once")
+		check.call(late.confirm_through(late.state.tick).is_empty(), "no duplicate effects")
+		check.call(not late.correct(late.state.tick, 0, Move.JUMP), "cannot rewrite confirmed input")

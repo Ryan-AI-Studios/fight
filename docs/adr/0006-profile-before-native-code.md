@@ -1,0 +1,11 @@
+# Profile the match before adopting a native extension
+
+**Decision.** Use standard Godot 4.8 and typed GDScript for the first playable. Keep an integer XY match independent of rendering, device APIs and wall time. Keep the [simulation contract](0005-separate-simulation-from-presentation.md) when changing implementations. Add no native dependency today.
+
+**Why.** A tick at 60 Hz gives the whole game 16.67 ms. Late inputs can add seven simulation steps to the same frame. Both C++ and Rust can handle fast numerical code. The number of engine calls, copies, allocations and fighters interacting often matters more than choosing between those languages. Our first two kits cannot predict full-roster cost.
+
+**Measure.** Run `node tools/verify.mjs --benchmark`. The [benchmark](../../game/tests/benchmark.gd) uses eight slots, two repeated kits, ten warmups and 200 genuinely divergent seven-tick corrections. Time only restoration and replay. Check final hashes and confirmed events against clean input. Median and 95th percentile are evidence for this machine. Keep timing informational in CI.
+
+Before scaling the roster, profile a rendered release build on minimum-spec hardware with eight different full kits, hazards, projectiles and busy effects. Track p99 end-to-end frame time, rollback time, CPU/GPU split, allocations and missed presentation deadlines separately. A proposed investigation trigger is 4 ms p99 for correction alone or a rollback-related dropped frame. First reduce state copying and repeated contact work. A replay mismatch is a correctness failure at any speed.
+
+**If still CPU-bound.** Prototype one coarse tick or replay operation with contiguous state and input buffers. Compare the same workload and replay digest against GDScript. Prefer [godot-cpp](https://github.com/godotengine/godot-cpp) for the [documented GDExtension path](https://docs.godotengine.org/en/stable/tutorials/scripting/cpp/gdextension_cpp_example.html). [Rust via gdext](https://github.com/godot-rust/gdext) is worth testing for an isolated core where memory safety outweighs extra binding and toolchain work. Validate pinned engine compatibility, maintenance, licensing, deployment and authorized console tooling before adoption. Neither option proves Xbox compatibility. Keep the SDK behind an adapter outside the public repository.

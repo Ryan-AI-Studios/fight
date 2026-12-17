@@ -8,7 +8,7 @@ Use the repository's [fight-handoff skill](../.agents/skills/fight-handoff/SKILL
 
 Read the [tooling skill](../.agents/skills/tooling/SKILL.md) and run `node tools/inspect-tools.mjs` in each checkout. Report the actual revision and tools. A worker missing this command may have started from an older branch. Compare it with the assignment's revision before changing setup.
 
-The public repository is [Ryan-AI-Studios/fight](https://github.com/Ryan-AI-Studios/fight). The laptop checkout is C:/dev/fight. Every worker should start from a named revision. Use one branch per change. The project contains design documents, art, arena data and headless Godot tests. The editor lives outside version control. The test project has no playable main scene yet.
+The public repository is [Ryan-AI-Studios/fight](https://github.com/Ryan-AI-Studios/fight). The laptop checkout is C:/dev/fight. Start from a named revision. Use one branch per change. The [playable scene](framework.md) and headless tests share a simulation. The editor lives outside version control.
 
 Use Node 26 LTS on Windows or Linux x64 with curl and either tar.exe (Windows) or unzip (Linux). From the repository root, run `node tools/verify.mjs --setup`. It checks the design, verifies the official Godot 4.8 archive against the pinned hash, installs the editor under .local and runs the headless tests. Run `node tools/verify.mjs` to repeat without downloading. A clean worker needs setup again if the ignored folder is missing.
 
@@ -63,16 +63,24 @@ The laptop integrator can use [WhiteBoard](../.agents/skills/whiteboard/SKILL.md
 
 ## Where to start in the code
 
-Read the [current handoff](../.agents/skills/onboarding/references/current-state.md) for the immediate task. Use function names to locate the implementation and its checks in the [test runner](../game/tests/run.gd). Read the function and its callers before editing.
+Read the [current handoff](../.agents/skills/onboarding/references/current-state.md) for the immediate task. The [test runner](../game/tests/run.gd) registers focused suites. Start with the [playable match tests](../game/tests/match_session.gd). Read the function and its callers before editing.
 
 | Player question | Implementation | First check |
 | --- | --- | --- |
-| Did the shove beat the slam? | [springboard.gd](../game/simulation/springboard.gd) · `resolve` takes contacts on the current tick. The [matchup guide](fighters/README.md#springboard-reversal) gives input start frames. | `replay_board` takes the contact tick. A frame 22 start contacts on 29. A frame 23 start ties the slam on 30. Check `test_rollback`. |
-| Can a fighter on the deck hit a hanging rival? | [defense.gd](../game/simulation/defense.gd) · `can_hit_hanging` | `test_defense` |
-| Who wins a timed ranked game? | [match_rules.gd](../game/simulation/match_rules.gd) · `ranked_timeout` | `test_match_rules` |
-| Which inputs change in a takeover? | [replay.gd](../game/profile/replay.gd) · `takeover_inputs` | `test_takeover` covers input replacement. A playable replay viewer still needs integration. |
+| Did the shove beat the slam? | [springboard.gd](../game/simulation/springboard.gd) · `resolve` takes contacts on the current tick. The [matchup guide](fighters/README.md#springboard-reversal) gives input start frames. | `replay_board` in the [board suite](../game/tests/suites/springboard.gd) takes the contact tick. A frame 22 start contacts on 29. A frame 23 start ties the slam on 30. Check `test_rollback`. |
+| Can a fighter on the deck hit a hanging rival? | [defense.gd](../game/simulation/defense.gd) · `can_hit_hanging` | [`test_defense`](../game/tests/suites/defense.gd) |
+| Who wins a timed ranked game? | [match_rules.gd](../game/simulation/match_rules.gd) · `ranked_timeout` | [`test_match_rules`](../game/tests/suites/match_rules.gd) |
+| Which inputs change in a takeover? | [replay.gd](../game/profile/replay.gd) · `takeover_inputs` | [`test_takeover`](../game/tests/suites/profiles.gd) covers input replacement. A playable replay viewer still needs integration. |
 
 Keep this map short. Update affected entries when code moves. Update the relevant fighter or arena guide, player-facing control description and glossary alongside a changed rule. Preserve the distinction between a proposed playtest value, simulated behavior and something players can try in a build.
+
+## Merge and source checks
+
+The [main ruleset](https://github.com/Ryan-AI-Studios/fight/rules/29760347) requires a PR, resolved review conversations and a passing up-to-date GitHub Actions `check`. Zero approvals are required. No bypass, deletion or force push on main. After an update verify the head SHA and rerun checks. Preserve the aggregate job name. The [workflow](../.github/workflows/verify.yml) runs the same verifier on Windows and Linux, including a reference match digest, a playable scene test and source guards. Keep the [Neon review](../.agents/skills/tooling/references/advice.md#pr-review) advisory.
+
+When a module begins mixing independent responsibilities, extract one with a narrow interface and tests before extending it. Look for unrelated state, duplicate setup or a change that keeps touching several unrelated features. Do this even below 300 lines. For example, separate action selection, contact resolution and scoring. Preserve behavior with replay and focused checks. Avoid arbitrary numbered parts and compressed statements.
+
+The [size check](../tools/check-size.mjs) scans GDScript and Node modules under game and tools. It warns at 300 lines and rejects unlisted files at 350. Three existing files have shrinking ceilings and none may exceed 450. Reduce the ceiling with each reduction and remove it below 300. Data belongs in versioned resources. Review the policy if it forces artificial splits.
 
 ## Review and evidence
 

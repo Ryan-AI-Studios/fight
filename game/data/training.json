@@ -1,0 +1,69 @@
+{
+  "revision": 1,
+  "stocks": 3,
+  "arena": {
+    "id": "stunt_rig",
+    "deck": {
+      "left": -900,
+      "right": 900,
+      "y": 0,
+      "wall_depth": 110
+    },
+    "platforms": [
+      {
+        "x": -520,
+        "y": 155,
+        "width": 350
+      },
+      {
+        "x": 520,
+        "y": 155,
+        "width": 350
+      }
+    ],
+    "springboard": {
+      "tilt_on_landing": true,
+      "half_width": 180,
+      "center_half_width": 25,
+      "reset_ticks": 45,
+      "initial_side": "right",
+      "same_tick_winner": "slam"
+    },
+    "blast": {
+      "left": -1575,
+      "right": 1575,
+      "top": 1000,
+      "bottom": -625
+    },
+    "spawn_x": [
+      -265,
+      265,
+      -430,
+      430,
+      -595,
+      595,
+      -760,
+      760
+    ]
+  },
+  "fighters": [
+    {
+      "id": "ruckus",
+      "speed": 14,
+      "jump": 33,
+      "air_jumps": 1,
+      "jab": [3, 5, 2, 8, 135],
+      "special": [9, 8, 3, 19, 150],
+      "recover": [6, 9, 6, 21, 100]
+    },
+    {
+      "id": "granite-gus",
+      "speed": 11,
+      "jump": 30,
+      "air_jumps": 1,
+      "jab": [5, 7, 3, 12, 155],
+      "special": [15, 30, 4, 32, 210],
+      "recover": [11, 12, 8, 26, 105]
+    }
+  ]
+}
